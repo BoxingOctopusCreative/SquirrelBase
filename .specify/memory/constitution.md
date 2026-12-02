@@ -1,12 +1,3 @@
-<!--
-Sync Impact Report
-- Version change: 1.2.0 → 2.0.0
-- Modified principles: III. Flowbite Svelte redefined. TipTap is allowed for the page editor, and the ban on a second component library now has that exception.
-- Added sections: Uploads
-- Removed sections: none
-- Follow-up TODOs: none
--->
-
 # Squirrelbase Constitution
 
 ## Core Principles
@@ -43,6 +34,16 @@ Authors MUST be able to upload images and embed those images in a page.
 
 Rationale: Flowbite Svelte keeps ordinary controls consistent. Its editor stores HTML and does not provide a markdown mode, so the page editor cannot come from that plugin.
 
+### IV. Local development records
+
+Details about how a developer runs Squirrelbase on their own machine MUST be added to `.cursor/rules/local-development.mdc`.
+
+That file MUST set `alwaysApply: false`. It is not an always-on rule.
+
+Those details MUST NOT be added to a feature specification or to this constitution. This constitution names the file. It does not name local tools, containers, or endpoints.
+
+Rationale: Local setup changes without changing the product. A rule that is not always applied keeps those details available for local work and out of the specification.
+
 ## Commit messages
 
 A commit subject MUST name the change. When the subject does not already say why, the body MUST say why.
@@ -71,9 +72,13 @@ Visible controls, including buttons, inputs, navigation, and dialogs, come from 
 
 An uploaded image MUST be sent to an S3 bucket. The secret for that bucket MUST be read from an environment variable. The secret MUST NOT be written into source, committed, or logged.
 
+## Local development
+
+Further notes about local databases, local object storage, local endpoints, and local-only tools go in `.cursor/rules/local-development.mdc`. The file's front matter sets `alwaysApply: false`. A pull request that puts those notes in a feature specification fails this principle.
+
 ## Governance
 
-This constitution is the rule for commit messages, pull request titles, pull request descriptions, branch names, the interface, and uploads in this repository. A tool default or a local habit does not override it.
+This constitution is the rule for commit messages, pull request titles, pull request descriptions, branch names, the interface, uploads, and local development records in this repository. A tool default or a local habit does not override it.
 
 An amendment edits this file and bumps the version:
 
@@ -83,4 +88,4 @@ An amendment edits this file and bumps the version:
 
 Reviewers reject a commit, branch, or pull request that breaks these principles. The pull request that amends this file MUST state the version bump in its description.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 2.1.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
