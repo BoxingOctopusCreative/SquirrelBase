@@ -1,6 +1,8 @@
 # Feature Specification: Squirrelbase wiki
 
-**Feature Branch**: `001-wiki-app`
+**Feature Branch**: `feature/wiki-app`
+
+A branch that carries a change MUST use `<prefix>/<short-name>`. The prefix MUST be one word that names the kind of change. `feature/`, `patch/`, and `refactor/` are the standard prefixes. Another prefix is allowed only when it names the kind of change the same way. The short name MUST state the change in lowercase words separated by hyphens. `main` is the integration branch and does not use a prefix. This feature uses `feature/wiki-app`.
 
 **Created**: 2026-12-01
 
@@ -16,6 +18,11 @@
 - Q: Who can create, edit, delete, and restore pages inside a private space or a group space? → A: Anyone who can read a private or group space can also create, edit, delete, and restore its pages.
 - Q: Where does a group's membership come from? → A: A group is a named list of Squirrelbase accounts, and membership is managed in Squirrelbase. Discord is only a way to sign in.
 - Q: Who can create a space or a group, and who can change invites, members, and visibility? → A: Any signed-in person can create a space or a group. Only the creator can invite, remove members, select groups, and change visibility.
+
+### Session 2026-12-02
+
+- Q: Can an author upload an image and show it in a page? → A: Yes. A person who can edit a page can upload an image and embed it in that page. A reader who can read the page sees the image. A person who cannot read the page cannot retrieve the image. A file that is not an image is refused.
+- Q: May an author show an image by pasting its web address, or only by uploading the image file? → A: An author may also paste a web address. Readers load that image from the other site.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -55,6 +62,8 @@ A signed-in author creates a page, writes it in markdown or in rich text, and sa
 7. **Given** a signed-out visitor, **When** they try to create, edit, or delete a page, **Then** the product asks them to sign in and does not change the page.
 8. **Given** a signed-in author on an existing page, **When** they delete it, **Then** it disappears from the page list, from search, and from reading, and a link to that title is treated as a missing page.
 9. **Given** a private space that invites Ada, **When** Ada creates, edits, deletes, or restores a page there, **Then** the change is saved. **When** a signed-in person who is not invited tries the same change, **Then** the page stays as it was.
+10. **Given** a signed-in author who can edit a page, **When** they upload an image and embed it, then switch between markdown and rich text and save, **Then** a reader who can read the page sees that image. **When** a person who cannot read the page requests the image, **Then** they get the same result as a missing page.
+11. **Given** a signed-in author who can edit a page, **When** they paste an image web address and save, **Then** a reader sees that image loaded from the other site.
 10. **Given** a group space selected for the Keepers group, **When** a Keepers member creates, edits, deletes, or restores a page there, **Then** the change is saved. **When** a signed-in person who is not in Keepers tries the same change, **Then** the page stays as it was.
 
 ---
@@ -194,6 +203,8 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - A save that loses the race to a newer save does not overwrite that newer save.
 - Repeated password failures pause password sign-in for that account for 15 minutes. Discord sign-in is not paused by password failures.
 - A session lasts until the person signs out or 30 days have passed since sign-in, whichever comes first.
+- A person who can edit a page can upload an image into it. A file that is not an image is refused, and the page is unchanged. Switching editor modes keeps the image in the unsaved draft. A person who cannot read the page cannot retrieve the uploaded image.
+- An author may also paste an image web address that starts with http:// or https://. Readers load that image from the other site. Any other kind of address is shown as text, not as an image.
 
 ## Requirements *(mandatory)*
 
@@ -204,7 +215,7 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - **FR-003**: When a public space has no pages, a visitor MUST see an empty state, and a signed-in person MUST see a way to create the first page.
 - **FR-004**: A signed-in person who can read a space MUST be able to create, edit, delete, and restore its pages. That set is every signed-in person for a public space, every invited account for a private space, and every member of a selected group for a group space. A person who cannot read a space MUST NOT create, edit, delete, or restore its pages. A signed-out visitor MUST NOT create, edit, delete, or restore pages.
 - **FR-005**: A page title MUST be unique within its space, compared without regard to letter case, and MUST be 1 to 200 characters. The same title MAY exist in another space. The body MAY be empty and MUST NOT exceed 200,000 characters.
-- **FR-006**: Readers MUST see page content as formatted writing, including paragraphs, headings, bold, italic, bulleted lists, numbered lists, links, and code blocks.
+- **FR-006**: Readers MUST see page content as formatted writing, including paragraphs, headings, bold, italic, bulleted lists, numbered lists, links, code blocks, and embedded images.
 - **FR-007**: An author MUST be able to edit one page either as markdown or as rich text, and both modes MUST change the same page.
 - **FR-008**: Switching between markdown and rich text MUST keep the unsaved draft.
 - **FR-009**: Saving from either mode MUST make the same formatting visible to readers.
@@ -239,13 +250,16 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - **FR-038**: Only the creator of a space MUST be able to invite or remove accounts, select or clear groups, change visibility, and delete that space. Only the creator of a group MUST be able to add or remove its members and delete that group. A person who can only read or edit MUST NOT do those things.
 - **FR-039**: The creator MUST be able to change access for that space or group even when they cannot currently read its pages.
 - **FR-040**: A change to visibility, invites, members, or selected groups MUST apply on the next request. Deleting a space MUST permanently remove its pages from reading, search, and lists. Deleting a group MUST remove it from every space that selected it.
+- **FR-041**: A person who can edit a page MUST be able to upload an image and embed it in that page. The image MUST remain in the draft when the author switches between markdown and rich text. A reader who can read the page MUST see the image. A person who cannot read the page MUST NOT retrieve the uploaded image and MUST get the same result as a missing page. A file that is not an image MUST be refused, and the page MUST stay unchanged. The image MUST be shown as content and MUST NOT run as a program.
+- **FR-042**: A person who can edit a page MUST be able to embed an image by pasting a web address that starts with http:// or https://. A reader MUST load that image from the other site. An address that does not start with http:// or https:// MUST be shown as text and MUST NOT be requested as an image.
 
 ### Key Entities *(include if feature involves data)*
 
 - **Account**: A person who can sign in. It has a username, an optional email address, an optional password, and an optional Discord connection. A revision records this username as the author. An account can belong to zero or more groups and can be invited to zero or more private spaces.
 - **Group**: A named list of Squirrelbase accounts with one creator. The name is unique, ignoring letter case. The creator is the first member and the only person who can add or remove members or delete the group. Membership is changed in Squirrelbase, not by Discord. Membership decides who can read a group space that selects the group.
 - **Space**: A named collection of pages with one creator and one visibility: public, private, or group. A private space has invited accounts, including its creator. A group space has the groups its creator has selected. Only the creator can change invites, selected groups, visibility, or delete the space. Space names are unique, ignoring letter case.
-- **Page**: A titled piece of writing in one space. It has a title, a current body, the time of the last save, and the username of the last author. Titles are unique inside the space, ignoring letter case.
+- **Page**: A titled piece of writing in one space. It has a title, a current body, the time of the last save, and the username of the last author. Titles are unique inside the space, ignoring letter case. The body may embed an uploaded image or an image web address.
+- **Image**: A picture shown in a page. An uploaded image was added by someone who can edit that page, and a person who cannot read the page cannot retrieve it. A pasted image is a web address, and the reader's browser loads it from the other site.
 - **Revision**: One saved body of a page, with the author username and the time. A page has one or more revisions. Restoring an older revision adds another revision.
 - **Page link**: A connection from one page's body to another page title in the same space. The target may or may not exist yet.
 - **Sign-in session**: The period during which a person is signed in, started by a password sign-in or a Discord sign-in, and ended by sign-out or by the 30-day limit.
@@ -263,6 +277,7 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - **SC-007**: After an author saves a page and leaves, the saved title and body are unchanged when they come back.
 - **SC-008**: When two authors edit the same page and the second save happens after the first save, the second save is refused and the first author's text remains, in all of 10 trials. The second author still has their draft.
 - **SC-009**: In a test of 20 pages in private or group spaces, a person who is not allowed to read them sees none of those titles or bodies in the space list, page list, search, history, or a direct open. All 20 stay hidden.
+- **SC-010**: In a test of 10 uploaded images, every reader who can open the page sees the image, and every person who cannot read the page gets the same result as a missing page when they request the image. All 10 stay hidden from those people.
 
 ## Assumptions
 
@@ -271,8 +286,8 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - The sign-in identifier for a password is either the email address or the username, plus the password. Registration collects all three: username, email, and password.
 - One account can have a password, a Discord connection, or both. Matching email addresses do not merge accounts by themselves. Discord does not grant membership in a group. Group membership is a list of accounts kept in Squirrelbase.
 - A new Discord account uses the Discord display name as its username when that name fits the username rules and is free. Otherwise it receives a unique username that fits those rules.
-- Both editor modes edit one body. Readers always see formatted writing. The supported formatting is paragraphs, headings, bold, italic, bulleted lists, numbered lists, links, and code blocks.
-- Authors may link to an address outside the wiki. This version does not accept uploaded files or display embedded images.
+- Both editor modes edit one body. Readers always see formatted writing. The supported formatting is paragraphs, headings, bold, italic, bulleted lists, numbered lists, links, code blocks, and embedded images.
+- Authors may link to an address outside the wiki. A person who can edit a page may upload an image and embed it in that page, and may also embed an image by pasting an http:// or https:// address. Readers load a pasted image from the other site. A file that is not an image is refused.
 - Delete is permanent. There is no trash and no public copy of a deleted page.
 - People do not edit the same draft live together. The product protects the last successful save when a later save is based on an older copy.
 - A password reset link is sent to the account email. Delivery of that message depends on the email provider. Discord sign-in depends on Discord being available and on the person approving access there.

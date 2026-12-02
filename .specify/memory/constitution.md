@@ -1,8 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.0 → 1.2.0
-- Modified principles: none renamed. Governance now covers the interface as well as change records and branch names.
-- Added sections: III. Flowbite Svelte; Interface
+- Version change: 1.2.0 → 2.0.0
+- Modified principles: III. Flowbite Svelte redefined. TipTap is allowed for the page editor, and the ban on a second component library now has that exception.
+- Added sections: Uploads
 - Removed sections: none
 - Follow-up TODOs: none
 -->
@@ -35,9 +35,13 @@ Rationale: The prefix tells a reader what kind of work the branch holds before t
 
 The interface MUST use Flowbite Svelte (`flowbite-svelte`) and Tailwind CSS.
 
-A control that Flowbite Svelte already provides MUST come from that package. A custom control is allowed only when Flowbite Svelte has no component for that job, and that control MUST be styled with Tailwind utilities. The project MUST NOT add a second component library.
+A control that Flowbite Svelte already provides MUST come from that package. A custom control is allowed only when Flowbite Svelte has no component for that job, and that control MUST be styled with Tailwind utilities.
 
-Rationale: One component set keeps the interface consistent. Flowbite Svelte is the official Svelte library for Flowbite. Its current release targets Svelte 5 and Tailwind CSS 4.
+The page editor is the exception. It MUST use TipTap, including TipTap's markdown support, because Flowbite's editor cannot edit markdown. TipTap is the only added component library this principle allows. The editor MUST keep one draft across markdown and rich text.
+
+Authors MUST be able to upload images and embed those images in a page.
+
+Rationale: Flowbite Svelte keeps ordinary controls consistent. Its editor stores HTML and does not provide a markdown mode, so the page editor cannot come from that plugin.
 
 ## Commit messages
 
@@ -61,11 +65,15 @@ Examples that fail: `001-wiki-app`, `fix-login`, `feature/wip`, `Feature/Add_Gro
 
 ## Interface
 
-Visible controls, including buttons, inputs, navigation, and dialogs, come from `flowbite-svelte` when that package has the control. Layout and color use Tailwind utilities. A pull request that adds another UI component package fails this principle.
+Visible controls, including buttons, inputs, navigation, and dialogs, come from `flowbite-svelte` when that package has the control. Layout and color use Tailwind utilities. The page editor comes from TipTap. A pull request that adds another UI component package fails this principle.
+
+## Uploads
+
+An uploaded image MUST be sent to an S3 bucket. The secret for that bucket MUST be read from an environment variable. The secret MUST NOT be written into source, committed, or logged.
 
 ## Governance
 
-This constitution is the rule for commit messages, pull request titles, pull request descriptions, branch names, and the interface in this repository. A tool default or a local habit does not override it.
+This constitution is the rule for commit messages, pull request titles, pull request descriptions, branch names, the interface, and uploads in this repository. A tool default or a local habit does not override it.
 
 An amendment edits this file and bumps the version:
 
@@ -75,4 +83,4 @@ An amendment edits this file and bumps the version:
 
 Reviewers reject a commit, branch, or pull request that breaks these principles. The pull request that amends this file MUST state the version bump in its description.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 2.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
