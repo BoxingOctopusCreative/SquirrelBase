@@ -1,0 +1,82 @@
+name: Test
+
+# Pull requests run these jobs. The release workflow calls this before it publishes.
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its run still in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Detect the app
+        id: app
+        run: |
+          set -euo pipefail
+          if [ -f package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No package.json yet, so there is nothing to test."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.app.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        if: steps.app.outputs.present == 'true'
+        run: npm ci
+
+      - name: Unit tests
+        if: steps.app.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          if node --input-type=module -e 'import {readFileSync} from "node:fs"; const s=JSON.parse(readFileSync("package.json","utf8")).scripts??{}; process.exit(s.test?0:1)'; then
+            npm test
+          else
+            echo "No test script."
+          fi
+
+      - name: Install Playwright
+        if: steps.app.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          if node --input-type=module -e 'import {readFileSync} from "node:fs"; const s=JSON.parse(readFileSync("package.json","utf8")).scripts??{}; process.exit(s["test:e2e"]?0:1)'; then
+            npx playwright install --with-deps chromium
+          else
+            echo "No test:e2e script."
+          fi
+
+      - name: End-to-end tests
+        if: steps.app.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          if node --input-type=module -e 'import {readFileSync} from "node:fs"; const s=JSON.parse(readFileSync("package.json","utf8")).scripts??{}; process.exit(s["test:e2e"]?0:1)'; then
+            npm run test:e2e
+          fi
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
