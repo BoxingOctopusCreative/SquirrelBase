@@ -144,7 +144,22 @@ A save is one transaction:
 
 Rows are ordered by `version` descending for history. Restore copies an older `body` onto the page and inserts a new revision. It does not delete the revision that was current.
 
-Deleting a page deletes its revisions. Links to that title behave as missing titles.
+Deleting a page deletes its revisions, its `page_image` rows, and the matching S3 objects. Links to that title behave as missing titles.
+
+## Page image
+
+One row per uploaded file. The bytes live in the S3 bucket, not in PostgreSQL.
+
+| Field | Rules |
+| --- | --- |
+| id | Primary key. Random, used in the image URL |
+| page_id | Foreign key to `page` |
+| object_key | The key in the S3 bucket. Not derived from the page title |
+| content_type | `image/png`, `image/jpeg`, `image/gif`, or `image/webp` |
+| byte_size | Integer, at most 5 MB |
+| created_at | Timestamp |
+
+A file that fails the type or size check creates no row and no object. A pasted `http` or `https` image is not a row. It remains an address in the Markdown body.
 
 ## Page link
 
@@ -157,4 +172,5 @@ Not a table. On render, `[[Page title]]` in the body is a link to the title in t
 - A user is invited to zero or more private spaces.
 - A space has many pages.
 - A page has one or more revisions.
+- A page has zero or more uploaded images.
 - A group space selects zero or more groups.

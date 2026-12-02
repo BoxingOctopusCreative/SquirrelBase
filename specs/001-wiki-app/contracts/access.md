@@ -36,6 +36,10 @@ Search returns only pages in spaces the searcher can read. A snippet is taken fr
 
 `[[Page title]]` resolves only inside the current space, and only to a page the reader can already read. A missing title in a readable space is shown as missing. It is not a 404 of a hidden page in another space.
 
+## Images
+
+An uploaded image uses the same read test as its page. The image route returns 404, with no bytes, when that test fails. A pasted `http` or `https` image is loaded by the reader's browser from the other site. The server does not fetch it and does not apply the read test to that other site.
+
 ## Management screens
 
 The access screen for a space loads for the creator even when they cannot read the pages. It lists invites and selected groups. It does not list page bodies.

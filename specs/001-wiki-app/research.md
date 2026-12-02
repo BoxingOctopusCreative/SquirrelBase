@@ -2,7 +2,7 @@
 
 ## Decision: One SvelteKit app
 
-**Decision**: Build Squirrelbase as one SvelteKit application. Svelte 5 and the current SvelteKit release come from `sv create`. The UI and the server live in the same project. PostgreSQL is reached only from server modules.
+**Decision**: Build Squirrelbase as one SvelteKit 2 application on Svelte 5. The UI and the server live in the same project. PostgreSQL is reached only from server modules. The project rules require SvelteKit 2 rather than a later major that `sv create` might offer.
 
 **Rationale**: The request asks for a full-stack SvelteKit application. SvelteKit already splits server code (`+page.server.ts`, `src/lib/server`, `hooks.server.ts`) from the browser. A second backend service would duplicate auth, sessions, and access checks.
 
@@ -60,13 +60,11 @@ Password failures for an existing account are counted on a `user_security` row: 
 
 ## Decision: Canonical markdown, TipTap for rich text
 
-**Decision**: The saved page body is Markdown. The rich text mode is a TipTap editor limited to paragraphs, headings, bold, italic, bullet lists, numbered lists, links, and code blocks. Switching modes parses or serializes that same Markdown string in the browser and does not save. The reader view turns Markdown into HTML with raw HTML disabled, then passes it through an allowlist sanitizer. The Svelte page may use `{@html}` only for that sanitized string. Images, uploads, tables, and embedded HTML are not part of the schema.
+**Decision**: The saved page body is Markdown. The rich text mode is TipTap with `@tiptap/markdown`, limited to paragraphs, headings, bold, italic, bullet lists, numbered lists, links, code blocks, and images. Switching modes parses or serializes that same Markdown string in the browser and does not save. In-space links use `[[Page title]]`. A normal Markdown link may point at an `http` or `https` URL. Any other link scheme is dropped at render time. The reader view turns Markdown into HTML with raw HTML disabled, then passes it through an allowlist sanitizer. The Svelte page may use `{@html}` only for that sanitized string. An uploaded image is a Markdown image whose address is this app's image route. A pasted image is a Markdown image whose address is `http` or `https`. Any other image address is rendered as text.
 
-In-space links use `[[Page title]]`. A normal Markdown link may point at an `http` or `https` URL. Any other link scheme is dropped at render time.
+**Rationale**: Both modes must edit one body, and the reader must see formatting without running the author's text. Flowbite's text editor only reads and writes HTML and does not depend on `@tiptap/markdown`, so the constitution assigns the page editor to TipTap. `mdsvex` compiles project files. It does not edit a page stored in PostgreSQL.
 
-**Rationale**: Both modes must edit one body, and the reader must see formatting without running the author's text. TipTap can load and emit Markdown. `mdsvex` compiles project files. It does not edit a page stored in PostgreSQL. An allowlist plus disabled raw HTML matches the Svelte warning on `{@html}`.
-
-**Alternatives considered**: Store ProseMirror JSON. Rejected because search, history, and the Markdown mode would all need a second conversion. Milkdown. Rejected in favor of TipTap, which already has a Markdown bridge and a small mark set that matches the spec. `mdsvex`. Rejected because it is a compile-time preprocessor, not the page editor.
+**Alternatives considered**: `@flowbite-svelte-plugins/texteditor`. Rejected because its published API is HTML, not Markdown. Store ProseMirror JSON. Rejected because search, history, and the Markdown mode would all need a second conversion. `mdsvex`. Rejected because it is a compile-time preprocessor, not the page editor.
 
 ## Decision: Access checks return 404
 
@@ -102,8 +100,36 @@ In-space links use `[[Page title]]`. A normal Markdown link may point at an `htt
 
 ## Decision: Node server
 
-**Decision**: Deploy with the Node adapter. The process needs a long-lived connection to PostgreSQL and private SMTP and Discord secrets. No wiki route is prerendered.
+**Decision**: Deploy with the Node adapter. The process needs a long-lived connection to PostgreSQL, an S3 client, and private SMTP and Discord secrets. No wiki route is prerendered.
 
 **Rationale**: Private pages cannot be static files. The spec does not name a host. A Node server is the portable default and matches `adapter-node`.
 
-**Alternatives considered**: A static or edge adapter. Rejected for private data and for the Postgres driver. Choosing a specific host is left open.
+**Alternatives considered**: A static or edge adapter. Rejected for private data, the Postgres driver, and image uploads. Choosing a specific host is left open.
+
+## Decision: Flowbite Svelte and Tailwind CSS 4
+
+**Decision**: Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. Styling uses Tailwind CSS 4, configured in CSS with `@import "tailwindcss"` and the Vite plugin `@tailwindcss/vite`. There is no `tailwind.config.js`. A control Flowbite Svelte does not provide is styled with Tailwind utilities.
+
+**Rationale**: Constitution 2.0.0 requires Flowbite Svelte and Tailwind for ordinary controls. The project rule requires Tailwind CSS 4, which is also what current `flowbite-svelte` declares as a peer.
+
+**Alternatives considered**: A second component library. Rejected by the constitution. The Flowbite text-editor plugin. Rejected in the editor decision above.
+
+## Decision: Uploaded images in S3, pasted images in the browser
+
+**Decision**: An upload is accepted only from a signed-in reader of an existing page, and only when the bytes are PNG, JPEG, GIF, or WebP and the file is at most 5 MB. The server writes the bytes to the S3 bucket with `@aws-sdk/client-s3` and stores a `page_image` row whose key is a random id. The Markdown body references `/s/[spaceSlug]/images/[imageId]`. That route checks the same read rule as the page, then streams the bytes. A person who fails the check gets `error(404, 'Not found')`. A pasted image address is stored as Markdown and is not fetched by the server. The sanitizer allows an image address only when it is that app route or an `http` or `https` URL. Deleting a page deletes its `page_image` rows and the matching S3 objects.
+
+Private environment variables:
+
+- `S3_BUCKET`
+- `S3_REGION`
+- `S3_ACCESS_KEY_ID`
+- `S3_SECRET_ACCESS_KEY`
+- `S3_ENDPOINT` when the bucket is not AWS, including local Garage
+
+`S3_SECRET_ACCESS_KEY` is the bucket secret. It is read from the environment through `$app/env/private`. It is not committed and not logged.
+
+Local testing runs PostgreSQL and Garage as Podman containers. `S3_ENDPOINT` points at Garage. Production is not required to use Podman or Garage.
+
+**Rationale**: The spec requires an upload the wiki can hide, and a pasted address the reader's browser loads from the other site. A public S3 URL in the Markdown would let anyone with that URL read a private page's image. Streaming after the access check avoids that. Garage is S3-compatible, so the same client serves local testing and production.
+
+**Alternatives considered**: Store image bytes in PostgreSQL. Rejected because the constitution requires an S3 bucket. Put the S3 URL in the page. Rejected because that URL would outlive the access check. Use `@flowbite-svelte-plugins/texteditor` for images. Rejected because it does not edit Markdown.

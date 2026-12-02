@@ -10,7 +10,8 @@ Unauthorized page reads follow [access.md](access.md) and return 404. A signed-o
 | --- | --- | --- |
 | `GET /` | Anyone | Spaces this visitor can read. Empty state when none exist, plus a sign-in link when signed out |
 | `GET /s/[spaceSlug]` | A reader of that space | Pages ordered by latest update. Empty state when the space has no pages. Signed-in readers see a way to create a page |
-| `GET /s/[spaceSlug]/[pageSlug]` | A reader of that space | Rendered page. Formatting is paragraphs, headings, bold, italic, lists, links, and code. Script-like text is visible as text |
+| `GET /s/[spaceSlug]/[pageSlug]` | A reader of that space | Rendered page. Formatting is paragraphs, headings, bold, italic, lists, links, code, and images. Script-like text is visible as text |
+| `GET /s/[spaceSlug]/images/[imageId]` | A reader of the page that owns the image | The image bytes. Anyone else gets `Not found` and no bytes |
 | `GET /s/[spaceSlug]/[pageSlug]/history` | A reader of that space | Revisions, newest first, with author username and time |
 | `GET /search?q=` | Anyone | Title and snippet for matches in readable spaces. No match shows an empty result, not the full list |
 
@@ -26,6 +27,8 @@ A signed-out visitor can open history on a public page and cannot restore it.
 | `POST` delete on a page | Signed-in reader | Page and revisions are gone. Later reads are the missing-page result |
 
 The edit form has Markdown and rich text modes. Switching modes keeps the unsaved draft in the page. It does not post.
+
+`POST` upload on an existing page accepts one image from a signed-in reader of that page. PNG, JPEG, GIF, and WebP files up to 5 MB are stored and the action returns a Markdown image for `/s/[spaceSlug]/images/[imageId]`. Any other file is refused and the page stays unchanged. The new-page screen saves the page before it offers an upload. A pasted image address is part of the body, not an upload. Only `http` and `https` addresses are rendered as images.
 
 `[[Title]]` on a missing page in a readable space links to the create form with that title filled in. A signed-out visitor on a public space sees that the page is missing and is asked to sign in before creating it.
 

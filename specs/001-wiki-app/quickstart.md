@@ -8,7 +8,8 @@ This guide does not include application source. Implementation is the tasks phas
 
 - Node.js current LTS
 - npm
-- PostgreSQL 16 or newer, local or in Docker
+- PostgreSQL 16 or newer, in a container managed by Podman
+- Garage, in a container managed by Podman, for upload checks. It stands in for the S3 bucket. Production is not required to use Podman or Garage
 - A Discord application, only for the manual Discord check. Browser tests mock that callback
 
 Private environment variables:
@@ -18,6 +19,7 @@ Private environment variables:
 - `ORIGIN` (local default `http://localhost:5173`)
 - `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` for a real Discord check
 - SMTP host, port, user, password, and from-address for a real reset mail. When SMTP is unset, the server logs the reset link
+- `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and `S3_ENDPOINT` for uploads. `S3_ENDPOINT` points at the local Garage container. `S3_SECRET_ACCESS_KEY` is not committed and not logged
 
 The Discord redirect URI is `{ORIGIN}/api/auth/callback/discord`.
 
@@ -49,11 +51,14 @@ Run these against `npm run dev`, or let Playwright run the same steps.
 
 ### Read a public page
 
-1. Create a public space and a page with a heading, bold text, a list, a link, and a code block.
-2. Sign out.
-3. Open the space from `/`.
-4. Expect the formatted page within 3 seconds of choosing it.
-5. Expect text that looks like a script to appear as text.
+1. Sign in. Create a public space and a page with a heading, bold text, a list, a link, and a code block.
+2. Upload a PNG on that page. Expect the image to appear.
+3. Paste an `https://` image address and save. Expect the reader to load it from that site.
+4. Paste a `javascript:` address and expect it to appear as text.
+5. Sign out.
+6. Open the space from `/`.
+7. Expect the formatted page, including the uploaded image, within 3 seconds of choosing it.
+8. Expect text that looks like a script to appear as text.
 
 ### Edit in both modes
 
@@ -108,7 +113,7 @@ Manual, with Discord credentials:
 
 ### Private and group spaces
 
-1. As Ada, create a private space. As Ben, open its URL, search for its title, and look at `/`. Expect `Not found` or an empty result, with no title.
+1. As Ada, create a private space and upload an image on one of its pages. As Ben, open the page URL, the image URL, and search for its title. Expect `Not found` or an empty result, with no title and no image bytes.
 2. Ada invites Ben. Ben can edit. Ben cannot invite Cara.
 3. Create group Keepers, add a member, and select it on a group space. The member can edit. A signed-in non-member gets `Not found`.
 4. Select a second group. A person in only that second group can read the space.
@@ -120,4 +125,4 @@ Manual, with Discord credentials:
 
 ## Unit checks
 
-Vitest covers the access predicate, username rules, the 5-failure pause, Markdown sanitize output, and the version conflict. Those tests do not replace the browser scenarios above.
+Vitest covers the access predicate, username rules, the 5-failure pause, Markdown sanitize output, image address allowlisting, and the version conflict. Those tests do not replace the browser scenarios above.
