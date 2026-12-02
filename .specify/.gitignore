@@ -5,6 +5,9 @@
 # switch features, so it is per-checkout state rather than something to share.
 feature.json
 
+# Local testing notes that must not appear in the specification.
+memory/local-testing.md
+
 # Per-machine extension config overrides.
 extensions/*/local-config.yml
 

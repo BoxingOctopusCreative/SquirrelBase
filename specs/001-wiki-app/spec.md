@@ -17,10 +17,6 @@
 - Q: Where does a group's membership come from? → A: A group is a named list of Squirrelbase accounts, and membership is managed in Squirrelbase. Discord is only a way to sign in.
 - Q: Who can create a space or a group, and who can change invites, members, and visibility? → A: Any signed-in person can create a space or a group. Only the creator can invite, remove members, select groups, and change visibility.
 
-### Session 2026-12-02
-
-- Q: How is PostgreSQL provided for local testing? → A: A PostgreSQL container managed by Podman.
-
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Read a published page (Priority: P1)
@@ -282,5 +278,4 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - A password reset link is sent to the account email. Delivery of that message depends on the email provider. Discord sign-in depends on Discord being available and on the person approving access there.
 - Any signed-in person can create a space or a group. Only the creator can invite, remove members, select groups, change visibility, or delete that space or group. The creator role cannot be transferred. Deleting an account is out of scope, so the creator remains.
 - This version is a website used in a desktop or phone browser. Native apps, comments, talk pages, and site-wide administrator roles are out of scope.
-- Local testing uses a PostgreSQL container managed by Podman. Production is not required to use Podman.
 - The request names a delivery stack. This specification records what people can see and do. Application framework choices stay in planning.
