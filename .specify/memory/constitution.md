@@ -36,13 +36,13 @@ Rationale: Flowbite Svelte keeps ordinary controls consistent. Its editor stores
 
 ### IV. Local development records
 
-Details about how a developer runs Squirrelbase on their own machine MUST be added to `.cursor/rules/local-development.mdc`.
+Details about how a developer runs Squirrelbase on their own machine MUST be added to `.specify/memory/local-testing.md`.
 
-That file MUST set `alwaysApply: false`. It is not an always-on rule.
+That file is untracked. It is listed in `.specify/.gitignore`.
 
 Those details MUST NOT be added to a feature specification or to this constitution. This constitution names the file. It does not name local tools, containers, or endpoints.
 
-Rationale: Local setup changes without changing the product. A rule that is not always applied keeps those details available for local work and out of the specification.
+Rationale: Local setup changes without changing the product. An untracked file keeps those details on this machine and out of the specification.
 
 ## Commit messages
 
@@ -74,7 +74,7 @@ An uploaded image MUST be sent to an S3 bucket. The secret for that bucket MUST 
 
 ## Local development
 
-Further notes about local databases, local object storage, local endpoints, and local-only tools go in `.cursor/rules/local-development.mdc`. The file's front matter sets `alwaysApply: false`. A pull request that puts those notes in a feature specification fails this principle.
+Further notes about local databases, local object storage, local endpoints, and local-only tools go in `.specify/memory/local-testing.md`. That file is not committed. A pull request that puts those notes in a feature specification fails this principle.
 
 ## Governance
 
@@ -88,4 +88,4 @@ An amendment edits this file and bumps the version:
 
 Reviewers reject a commit, branch, or pull request that breaks these principles. The pull request that amends this file MUST state the version bump in its description.
 
-**Version**: 2.1.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 2.1.1 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02

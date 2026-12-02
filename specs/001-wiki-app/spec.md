@@ -2,8 +2,6 @@
 
 **Feature Branch**: `feature/wiki-app`
 
-A branch that carries a change MUST use `<prefix>/<short-name>`. The prefix MUST be one word that names the kind of change. `feature/`, `patch/`, and `refactor/` are the standard prefixes. Another prefix is allowed only when it names the kind of change the same way. The short name MUST state the change in lowercase words separated by hyphens. `main` is the integration branch and does not use a prefix. This feature uses `feature/wiki-app`.
-
 **Created**: 2026-12-01
 
 **Status**: Draft
