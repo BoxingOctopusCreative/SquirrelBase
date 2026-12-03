@@ -21,6 +21,9 @@
 
 - Q: Can an author upload an image and show it in a page? → A: Yes. A person who can edit a page can upload an image and embed it in that page. A reader who can read the page sees the image. A person who cannot read the page cannot retrieve the image. A file that is not an image is refused.
 - Q: May an author show an image by pasting its web address, or only by uploading the image file? → A: An author may also paste a web address. Readers load that image from the other site.
+- Q: How should a reader end up in dark mode? → A: The wiki starts from the device setting, and it remembers a manual choice.
+- Q: How strong must text contrast be against its background in both light mode and dark mode? → A: At least 4.5:1 for ordinary text and 3:1 for large text, in both modes, on navigation, forms, page text, and the editor.
+- Q: When a reader chooses light or dark mode, where should that choice follow them? → A: This browser only. Another device starts from its own setting until someone chooses there.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -180,6 +183,25 @@ A signed-in person creates a public space, a private space, or a group. The crea
 
 ---
 
+### User Story 9 - Read in light or dark mode (Priority: P2)
+
+The wiki opens in the same light or dark mode as the device. A reader can switch. That choice stays on this browser until the reader switches again. Another browser starts from its own device setting.
+
+**Why this priority**: Reading is the main job of the wiki. A mode that matches the device, and a choice that sticks, lets people read without fighting the screen.
+
+**Independent Test**: Open the wiki with no saved choice while the device is set to light, then while it is set to dark. Switch once, leave, and return in the same browser. Open another browser and confirm it still follows its device.
+
+**Acceptance Scenarios**:
+
+1. **Given** no saved choice and a device set to light, **When** a reader opens the wiki, **Then** the wiki is in light mode.
+2. **Given** no saved choice and a device set to dark, **When** a reader opens the wiki, **Then** the wiki is in dark mode.
+3. **Given** a reader who switches mode, **When** they leave and come back in the same browser, **Then** the wiki uses that choice instead of the device setting.
+4. **Given** a reader who switches again, **When** they leave and come back in the same browser, **Then** the newer choice is the one in use.
+5. **Given** a choice saved in one browser, **When** the reader opens the wiki in another browser that has no saved choice, **Then** that browser follows its own device setting.
+6. **Given** either mode, **When** a reader looks at navigation, forms, page text, or the editor, **Then** ordinary text is at least 4.5:1 against its background and large text is at least 3:1.
+
+---
+
 ### Edge Cases
 
 - A title is required. A body may be empty. A title longer than 200 characters, or a body longer than 200,000 characters, is refused.
@@ -203,6 +225,8 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - A session lasts until the person signs out or 30 days have passed since sign-in, whichever comes first.
 - A person who can edit a page can upload an image into it. A file that is not an image is refused, and the page is unchanged. Switching editor modes keeps the image in the unsaved draft. A person who cannot read the page cannot retrieve the uploaded image.
 - An author may also paste an image web address that starts with http:// or https://. Readers load that image from the other site. Any other kind of address is shown as text, not as an image.
+- A reader who has not chosen a mode in this browser follows a later change in the device setting. A choice in one browser stays there when the device setting changes, and it does not change any other browser. Signing in or signing out does not move the choice to another browser.
+- Text that falls below 4.5:1 for ordinary text, or below 3:1 for large text, is not acceptable in light mode or in dark mode. This covers navigation, forms, page text, and the editor.
 
 ## Requirements *(mandatory)*
 
@@ -250,10 +274,12 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - **FR-040**: A change to visibility, invites, members, or selected groups MUST apply on the next request. Deleting a space MUST permanently remove its pages from reading, search, and lists. Deleting a group MUST remove it from every space that selected it.
 - **FR-041**: A person who can edit a page MUST be able to upload an image and embed it in that page. The image MUST remain in the draft when the author switches between markdown and rich text. A reader who can read the page MUST see the image. A person who cannot read the page MUST NOT retrieve the uploaded image and MUST get the same result as a missing page. A file that is not an image MUST be refused, and the page MUST stay unchanged. The image MUST be shown as content and MUST NOT run as a program.
 - **FR-042**: A person who can edit a page MUST be able to embed an image by pasting a web address that starts with http:// or https://. A reader MUST load that image from the other site. An address that does not start with http:// or https:// MUST be shown as text and MUST NOT be requested as an image.
+- **FR-043**: The wiki MUST open in light mode when the device is set to light, and in dark mode when the device is set to dark, unless the reader has chosen a mode in this browser. A reader MUST be able to choose light or dark. That choice MUST stay in this browser until the reader chooses again. It MUST NOT follow the account to another browser. Another browser with no saved choice MUST follow its own device setting.
+- **FR-044**: In both light mode and dark mode, ordinary text MUST be at least 4.5:1 against its background, and large text MUST be at least 3:1. This MUST hold for navigation, forms, page text, and the editor.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Account**: A person who can sign in. It has a username, an optional email address, an optional password, and an optional Discord connection. A revision records this username as the author. An account can belong to zero or more groups and can be invited to zero or more private spaces.
+- **Account**: A person who can sign in. It has a username, an optional email address, an optional password, and an optional Discord connection. A revision records this username as the author. An account can belong to zero or more groups and can be invited to zero or more private spaces. A light or dark choice is not stored on the account.
 - **Group**: A named list of Squirrelbase accounts with one creator. The name is unique, ignoring letter case. The creator is the first member and the only person who can add or remove members or delete the group. Membership is changed in Squirrelbase, not by Discord. Membership decides who can read a group space that selects the group.
 - **Space**: A named collection of pages with one creator and one visibility: public, private, or group. A private space has invited accounts, including its creator. A group space has the groups its creator has selected. Only the creator can change invites, selected groups, visibility, or delete the space. Space names are unique, ignoring letter case.
 - **Page**: A titled piece of writing in one space. It has a title, a current body, the time of the last save, and the username of the last author. Titles are unique inside the space, ignoring letter case. The body may embed an uploaded image or an image web address.
@@ -276,6 +302,8 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - **SC-008**: When two authors edit the same page and the second save happens after the first save, the second save is refused and the first author's text remains, in all of 10 trials. The second author still has their draft.
 - **SC-009**: In a test of 20 pages in private or group spaces, a person who is not allowed to read them sees none of those titles or bodies in the space list, page list, search, history, or a direct open. All 20 stay hidden.
 - **SC-010**: In a test of 10 uploaded images, every reader who can open the page sees the image, and every person who cannot read the page gets the same result as a missing page when they request the image. All 10 stay hidden from those people.
+- **SC-011**: In 10 trials with no saved choice, the wiki matches the device setting every time. In 10 trials after a reader switches mode, a later visit in the same browser uses that choice every time. In 10 trials, a second browser with no saved choice still matches its own device setting.
+- **SC-012**: In both modes, a sample of navigation, forms, page text, and the editor shows ordinary text at 4.5:1 or higher and large text at 3:1 or higher, with no failing sample.
 
 ## Assumptions
 
@@ -291,4 +319,5 @@ A signed-in person creates a public space, a private space, or a group. The crea
 - A password reset link is sent to the account email. Delivery of that message depends on the email provider. Discord sign-in depends on Discord being available and on the person approving access there.
 - Any signed-in person can create a space or a group. Only the creator can invite, remove members, select groups, change visibility, or delete that space or group. The creator role cannot be transferred. Deleting an account is out of scope, so the creator remains.
 - This version is a website used in a desktop or phone browser. Native apps, comments, talk pages, and site-wide administrator roles are out of scope.
+- The wiki has a light mode and a dark mode. With no saved choice it follows the device. A reader's own choice stays in that browser until they choose again, and it does not follow the account. Ordinary text stays at least 4.5:1 against its background, and large text stays at least 3:1, in both modes.
 - The request names a delivery stack. This specification records what people can see and do. Application framework choices stay in planning.
