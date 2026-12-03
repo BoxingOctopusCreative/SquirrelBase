@@ -70,3 +70,20 @@ A signed-out `POST` to create a space or group creates nothing and asks them to 
 | `GET /api/auth/callback/discord` | Discord redirect URI. The Discord application must allow `{ORIGIN}/api/auth/callback/discord` |
 
 `ORIGIN` is the public site origin. Local development uses the Vite origin, `http://localhost:5173`, unless the dev server is started on another port.
+
+## Appearance
+
+Every page uses the colors and fonts in [research.md](../research.md). The product name on those pages is Squirrelbase. Navigation items stay the wiki's. The top bar is dark in both modes.
+
+| What the reader sees | Light mode | Dark mode |
+| --- | --- | --- |
+| Main background | White `#ffffff` | Dark `#141821` |
+| Body text on that background | `#1c1915`, at least 4.5:1 | `#e7e2d6`, at least 4.5:1 |
+| Top bar | Dark `#1a2331` | Dark `#1a2331` |
+| Text on the top bar | `#e7e2d6`, at least 4.5:1 | `#e7e2d6`, at least 4.5:1 |
+| Body font | Figtree | Figtree |
+| Heading font | Familjen Grotesk | Familjen Grotesk |
+| Code font | IBM Plex Mono | IBM Plex Mono |
+| Light and dark switch | Lucide sun, text name `Light mode`, no word label | Lucide moon, text name `Dark mode`, no word label |
+
+Any other control keeps its word label. The choice is not sent to the server and does not change after sign-in or sign-out. Another browser with no saved choice follows its own device.

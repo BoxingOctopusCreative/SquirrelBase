@@ -1,0 +1,104 @@
+@import '@fontsource/familjen-grotesk/500.css';
+@import '@fontsource/familjen-grotesk/600.css';
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/500.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import 'tailwindcss';
+@plugin 'flowbite/plugin';
+@source '../../node_modules/flowbite-svelte/dist';
+
+@theme {
+	--font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Familjen Grotesk', ui-sans-serif, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--color-primary-50: #fbf6f0;
+	--color-primary-100: #f6eadc;
+	--color-primary-200: #ecd3b6;
+	--color-primary-300: #e0b488;
+	--color-primary-400: #d08a4a;
+	--color-primary-500: #b86f32;
+	--color-primary-600: #96561f;
+	--color-primary-700: #7a4518;
+	--color-primary-800: #5e3414;
+	--color-primary-900: #3f230e;
+	--color-night: #ffffff;
+	--color-canopy: #ffffff;
+	--color-panel: #ffffff;
+	--color-line: #c9c0b0;
+	--color-lichen: #1c1915;
+	--color-mist: #4a453c;
+	--color-copper: #8a4e12;
+	--color-nav: #1a2331;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+	--color-night: #141821;
+	--color-canopy: #1b2130;
+	--color-panel: #232a3c;
+	--color-line: #343c52;
+	--color-lichen: #e7e2d6;
+	--color-mist: #c5cbd8;
+	--color-copper: #d08a4a;
+	color-scheme: dark;
+}
+
+:root {
+	color-scheme: light;
+}
+
+body {
+	background-color: var(--color-night);
+	color: var(--color-lichen);
+	font-family: var(--font-sans);
+}
+
+h1,
+h2 {
+	font-family: var(--font-display);
+	font-weight: 600;
+}
+
+code,
+pre {
+	font-family: var(--font-mono);
+}
+
+main,
+main p,
+main li,
+main h1,
+main h2,
+main label {
+	color: var(--color-lichen);
+}
+
+nav,
+.top-bar {
+	background-color: #1a2331;
+	color: #e7e2d6;
+}
+
+nav a,
+.top-bar a {
+	color: #e7e2d6;
+}
+
+article a {
+	color: var(--color-copper);
+}
+
+html:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']),
+html:not(.dark) textarea,
+html:not(.dark) select {
+	background-color: #ffffff;
+	color: #1c1915;
+}
+
+.wiki-editor,
+.wiki-editor .ProseMirror {
+	background-color: var(--color-canopy);
+	color: var(--color-lichen);
+}

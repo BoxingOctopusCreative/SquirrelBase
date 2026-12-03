@@ -24,6 +24,14 @@
 - Q: How should a reader end up in dark mode? → A: The wiki starts from the device setting, and it remembers a manual choice.
 - Q: How strong must text contrast be against its background in both light mode and dark mode? → A: At least 4.5:1 for ordinary text and 3:1 for large text, in both modes, on navigation, forms, page text, and the editor.
 - Q: When a reader chooses light or dark mode, where should that choice follow them? → A: This browser only. Another device starts from its own setting until someone chooses there.
+- Q: Where should a Lucide icon appear? → A: Replace word labels with Lucide icons when a control can be icon-only.
+- Q: Which controls should show only a Lucide icon, with no word label? → A: The light and dark switch only.
+- Q: When the wiki is in light mode, which icon should the switch show? → A: A sun while the wiki is light, and a moon while it is dark. The icon is the current mode.
+
+### Session 2026-12-03
+
+- Q: What should the wiki take from SquirrelBot's look? → A: Colors, fonts, and surfaces match SquirrelBot in both light and dark. Pages, navigation, and the wiki name stay Squirrelbase.
+- Q: Should the main background be white only in light mode? → A: White main background in light mode only. Dark mode keeps a dark page. The top bar stays dark in both.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -185,7 +193,7 @@ A signed-in person creates a public space, a private space, or a group. The crea
 
 ### User Story 9 - Read in light or dark mode (Priority: P2)
 
-The wiki opens in the same light or dark mode as the device. A reader can switch. That choice stays on this browser until the reader switches again. Another browser starts from its own device setting.
+The wiki opens in the same light or dark mode as the device. A reader can switch. The switch shows a sun in light mode and a moon in dark mode, with no word label. That choice stays on this browser until the reader switches again. Another browser starts from its own device setting.
 
 **Why this priority**: Reading is the main job of the wiki. A mode that matches the device, and a choice that sticks, lets people read without fighting the screen.
 
@@ -199,6 +207,27 @@ The wiki opens in the same light or dark mode as the device. A reader can switch
 4. **Given** a reader who switches again, **When** they leave and come back in the same browser, **Then** the newer choice is the one in use.
 5. **Given** a choice saved in one browser, **When** the reader opens the wiki in another browser that has no saved choice, **Then** that browser follows its own device setting.
 6. **Given** either mode, **When** a reader looks at navigation, forms, page text, or the editor, **Then** ordinary text is at least 4.5:1 against its background and large text is at least 3:1.
+7. **Given** the wiki is in light mode, **When** a reader looks at the light and dark switch, **Then** they see a Lucide sun, no word label, and the text name "Light mode".
+8. **Given** the wiki is in dark mode, **When** a reader looks at the light and dark switch, **Then** they see a Lucide moon, no word label, and the text name "Dark mode".
+9. **Given** any other control, **When** a reader looks at it, **Then** it keeps its word label.
+
+---
+
+### User Story 10 - See the SquirrelBot look (Priority: P2)
+
+The wiki uses SquirrelBot's fonts. Dark mode keeps a dark page. Light mode uses a white main background. The top bar stays dark in both modes. The pages, the navigation items, and the name Squirrelbase stay the wiki's own.
+
+**Why this priority**: Reading is easier when the screen matches a look people already know. The wiki is still Squirrelbase, not a copy of SquirrelBot's screens.
+
+**Independent Test**: Open the wiki in light mode and in dark mode. Confirm the top bar is dark in both, the light-mode page background is white, and the dark-mode page stays dark. Confirm body text is at least 4.5:1 against its background. Confirm the wiki name is Squirrelbase.
+
+**Acceptance Scenarios**:
+
+1. **Given** light mode, **When** a reader looks at a page, **Then** the main background is white, body text on it is at least 4.5:1, body text uses Figtree, and headings use Familjen Grotesk.
+2. **Given** dark mode, **When** a reader looks at a page, **Then** the page stays dark, body text on it is at least 4.5:1, body text uses Figtree, and headings use Familjen Grotesk.
+3. **Given** either mode, **When** a reader looks at code, **Then** that code uses IBM Plex Mono.
+4. **Given** any screen, **When** a reader looks at the name and the navigation, **Then** the name is Squirrelbase, the navigation items are the wiki's, and the top bar is dark.
+5. **Given** either mode, **When** a reader reads the top bar, **Then** its text is at least 4.5:1 against that dark bar.
 
 ---
 
@@ -227,6 +256,8 @@ The wiki opens in the same light or dark mode as the device. A reader can switch
 - An author may also paste an image web address that starts with http:// or https://. Readers load that image from the other site. Any other kind of address is shown as text, not as an image.
 - A reader who has not chosen a mode in this browser follows a later change in the device setting. A choice in one browser stays there when the device setting changes, and it does not change any other browser. Signing in or signing out does not move the choice to another browser.
 - Text that falls below 4.5:1 for ordinary text, or below 3:1 for large text, is not acceptable in light mode or in dark mode. This covers navigation, forms, page text, and the editor.
+- The light and dark switch is the only control that shows a Lucide icon and no word label. A sun means the wiki is in light mode. A moon means it is in dark mode. The text name matches that mode. Every other control keeps its word label.
+- The wiki does not copy SquirrelBot's logo, sign-in layout, or product name. Light mode uses a white main background. Dark mode keeps a dark page. The top bar stays dark in both modes. Body text stays at least 4.5:1 against its background.
 
 ## Requirements *(mandatory)*
 
@@ -276,6 +307,8 @@ The wiki opens in the same light or dark mode as the device. A reader can switch
 - **FR-042**: A person who can edit a page MUST be able to embed an image by pasting a web address that starts with http:// or https://. A reader MUST load that image from the other site. An address that does not start with http:// or https:// MUST be shown as text and MUST NOT be requested as an image.
 - **FR-043**: The wiki MUST open in light mode when the device is set to light, and in dark mode when the device is set to dark, unless the reader has chosen a mode in this browser. A reader MUST be able to choose light or dark. That choice MUST stay in this browser until the reader chooses again. It MUST NOT follow the account to another browser. Another browser with no saved choice MUST follow its own device setting.
 - **FR-044**: In both light mode and dark mode, ordinary text MUST be at least 4.5:1 against its background, and large text MUST be at least 3:1. This MUST hold for navigation, forms, page text, and the editor.
+- **FR-045**: The light and dark switch MUST show a Lucide sun while the wiki is in light mode, and a Lucide moon while the wiki is in dark mode. It MUST NOT show a word label. Its text name MUST be "Light mode" in light mode and "Dark mode" in dark mode. Every other control MUST keep its word label.
+- **FR-046**: Body text MUST use Figtree. Headings MUST use Familjen Grotesk. Code MUST use IBM Plex Mono. In light mode the main background MUST be white, and body text on it MUST be at least 4.5:1. Dark mode MUST keep a dark page, and body text on it MUST be at least 4.5:1. The top bar MUST stay dark in both modes, and text on that bar MUST be at least 4.5:1. Pages, navigation items, and the name Squirrelbase MUST stay the wiki's own. FR-044 still applies.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -304,6 +337,7 @@ The wiki opens in the same light or dark mode as the device. A reader can switch
 - **SC-010**: In a test of 10 uploaded images, every reader who can open the page sees the image, and every person who cannot read the page gets the same result as a missing page when they request the image. All 10 stay hidden from those people.
 - **SC-011**: In 10 trials with no saved choice, the wiki matches the device setting every time. In 10 trials after a reader switches mode, a later visit in the same browser uses that choice every time. In 10 trials, a second browser with no saved choice still matches its own device setting.
 - **SC-012**: In both modes, a sample of navigation, forms, page text, and the editor shows ordinary text at 4.5:1 or higher and large text at 3:1 or higher, with no failing sample.
+- **SC-013**: In light mode the main background is white and body text on it is at least 4.5:1. In dark mode the page stays dark and body text on it is at least 4.5:1. In both modes the top bar is dark and its text is at least 4.5:1. Body text is Figtree, headings are Familjen Grotesk, and code is IBM Plex Mono. The name is Squirrelbase, and the navigation items are the wiki's.
 
 ## Assumptions
 
@@ -320,4 +354,6 @@ The wiki opens in the same light or dark mode as the device. A reader can switch
 - Any signed-in person can create a space or a group. Only the creator can invite, remove members, select groups, change visibility, or delete that space or group. The creator role cannot be transferred. Deleting an account is out of scope, so the creator remains.
 - This version is a website used in a desktop or phone browser. Native apps, comments, talk pages, and site-wide administrator roles are out of scope.
 - The wiki has a light mode and a dark mode. With no saved choice it follows the device. A reader's own choice stays in that browser until they choose again, and it does not follow the account. Ordinary text stays at least 4.5:1 against its background, and large text stays at least 3:1, in both modes.
+- Lucide supplies the icon for the light and dark switch. A sun means light mode and a moon means dark mode. That switch is the only control that drops its word label. Its text name names the current mode. Every other control keeps its word label.
+- Body text is Figtree, headings are Familjen Grotesk, and code is IBM Plex Mono. Light mode uses a white main background. Dark mode keeps a dark page. The top bar stays dark in both modes. Body text stays at least 4.5:1 against its background. Pages, navigation items, and the name Squirrelbase stay the wiki's own.
 - The request names a delivery stack. This specification records what people can see and do. Application framework choices stay in planning.

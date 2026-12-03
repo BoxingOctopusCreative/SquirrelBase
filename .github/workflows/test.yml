@@ -19,6 +19,24 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: squirrel
+          POSTGRES_PASSWORD: squirrel
+          POSTGRES_DB: squirrelbase
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U squirrel -d squirrelbase"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://squirrel:squirrel@localhost:5432/squirrelbase
+      ORIGIN: http://localhost:4173
+      BETTER_AUTH_SECRET: ci-secret-ci-secret-ci-secret-12
     steps:
       - uses: actions/checkout@v5
 
@@ -68,6 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           if node --input-type=module -e 'import {readFileSync} from "node:fs"; const s=JSON.parse(readFileSync("package.json","utf8")).scripts??{}; process.exit(s["test:e2e"]?0:1)'; then
+            npx drizzle-kit migrate
             npm run test:e2e
           fi
 

@@ -6,7 +6,7 @@ Sign-in is an email or a username plus a password, or Discord. Discord is only a
 
 ## Status
 
-The wiki is specified and planned. Application code is not in this repository yet.
+The wiki application is in this repository. Copy `.env.example` to `.env`, point `DATABASE_URL` at PostgreSQL, then run the database migration and `npm run dev`.
 
 | Document | What it covers |
 | --- | --- |

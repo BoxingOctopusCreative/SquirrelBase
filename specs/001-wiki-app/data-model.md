@@ -20,6 +20,8 @@ An account that can sign in.
 
 A Discord-only user may have a null email and no password. Password sign-in refuses that user with the same message as a bad password.
 
+A light or dark choice is not a column. It is `squirrelbase-theme` in this browser, `light` or `dark`, or absent. Absent follows the device. Colors and fonts are not stored.
+
 ### User security
 
 One row per user. Created on the first password failure or the first successful password set.

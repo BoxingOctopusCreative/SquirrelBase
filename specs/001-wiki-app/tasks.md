@@ -11,14 +11,14 @@
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependency on an unfinished task)
-- **[Story]**: User story label (`US1` through `US9`)
+- **[Story]**: User story label (`US1` through `US10`)
 - Setup, foundational, and polish tasks have no story label
 
 ## Path Conventions
 
 One SvelteKit app at the repository root: `src/`, `drizzle/`, `e2e/`. Server modules stay in `src/lib/server`. The browser editor stays in `src/lib/editor`.
 
-Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page editor is TipTap in `src/lib/editor/PageEditor.svelte`. Do not add `@flowbite-svelte-plugins/texteditor`.
+Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page editor is TipTap in `src/lib/editor/PageEditor.svelte`. Icons come from `@lucide/svelte`. Do not add `@flowbite-svelte-plugins/texteditor`.
 
 ## Phase 1: Setup (Shared Infrastructure)
 
@@ -203,19 +203,39 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ## Phase 11: User Story 9 - Read in light or dark mode (Priority: P2)
 
-**Goal**: The wiki follows the device until the reader chooses a mode. That choice stays in this browser. Ordinary text is at least 4.5:1 against its background, and large text is at least 3:1, in both modes.
+**Goal**: The wiki follows the device until the reader chooses a mode. That choice stays in this browser. The switch shows the current mode with a Lucide icon and no word label. Ordinary text is at least 4.5:1 against its background, and large text is at least 3:1, in both modes.
 
-**Independent Test**: Open the wiki with no saved choice in light, then in dark. Switch, leave, and return in the same browser. Open a second browser with no saved choice and confirm it still follows its device. Check navigation, forms, page text, and the editor in both modes.
+**Independent Test**: Open the wiki with no saved choice in light, then in dark. Switch, leave, and return in the same browser. Open a second browser with no saved choice and confirm it still follows its device. In light mode the switch is a Lucide sun named `Light mode`. In dark mode it is a Lucide moon named `Dark mode`. Check navigation, forms, page text, and the editor in both modes.
 
-- [ ] T066 [P] [US9] Remember a light or dark choice for this browser only in `src/lib/theme.ts`. With no saved choice, follow the device. Do not store the choice on `Account` from data-model.md.
-- [ ] T067 [US9] Add a `flowbite-svelte` switch in `src/routes/+layout.svelte` and apply the saved or device mode from `src/routes/layout.css`, so navigation and form text meet 4.5:1 for ordinary text and 3:1 for large text in both modes.
-- [ ] T068 [P] [US9] Meet the same contrast in both modes for page text and the editor in `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte` and `src/lib/editor/PageEditor.svelte`.
+- [X] T066 [P] [US9] Remember a light or dark choice for this browser only in `src/lib/theme.ts`. With no saved choice, follow the device. Do not store the choice on `Account` from data-model.md.
+- [X] T067 [US9] Add a `flowbite-svelte` switch in `src/routes/+layout.svelte` and apply the saved or device mode from `src/routes/layout.css`, so navigation and form text meet 4.5:1 for ordinary text and 3:1 for large text in both modes.
+- [X] T068 [P] [US9] Meet the same contrast in both modes for page text and the editor in `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte` and `src/lib/editor/PageEditor.svelte`.
+- [X] T069 [US9] Add `@lucide/svelte` in `package.json`.
+- [X] T070 [US9] Show a Lucide sun with the text name `Light mode` while the wiki is light, and a Lucide moon with the text name `Dark mode` while it is dark, with no word label, on the switch in `src/routes/+layout.svelte`. Keep the word label on every other control.
 
-**Checkpoint**: A choice in one browser does not change another browser, and light-mode text is readable at the ratios above.
+**Checkpoint**: A choice in one browser does not change another browser. The switch shows the current mode and has no word label. Light-mode text is readable at the ratios above.
 
 ---
 
-## Phase 12: Polish & Cross-Cutting Concerns
+## Phase 12: User Story 10 - See the SquirrelBot look (Priority: P2)
+
+**Goal**: Fonts stay Figtree, Familjen Grotesk, and IBM Plex Mono. Light mode uses a white main background. Dark mode keeps a dark page. The top bar stays dark in both modes. Body text and top-bar text stay at least 4.5:1 against their backgrounds. Pages, navigation items, and the name Squirrelbase stay the wiki's.
+
+**Independent Test**: Open the wiki in light mode and in dark mode. Confirm the top bar is dark in both, the light-mode page is white, and the dark-mode page stays dark. Confirm body text and top-bar text are at least 4.5:1. Confirm the name is Squirrelbase.
+
+### Implementation for User Story 10
+
+- [X] T071 [US10] Add `@fontsource/figtree`, `@fontsource/familjen-grotesk`, and `@fontsource/ibm-plex-mono` in `package.json`.
+- [X] T072 [US10] Apply the SquirrelBot light and dark colors, Figtree body, Familjen Grotesk headings, and IBM Plex Mono code from `research.md` in `src/routes/layout.css`. Keep the `dark` class and `squirrelbase-theme`. Do not copy the SquirrelBot logo, sign-in layout, or product name.
+- [X] T073 [P] [US10] Use those surfaces for page text and the editor in `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte` and `src/lib/editor/PageEditor.svelte`, keeping ordinary text at 4.5:1 or higher and large text at 3:1 or higher.
+- [X] T074 [US10] Set the light-mode main background to `#ffffff` and its body text to `#1c1915` in `src/routes/layout.css`. Keep the dark-mode page at `#141821` with body text `#e7e2d6`. Both pairs must be at least 4.5:1.
+- [X] T075 [US10] Keep the top bar `#1a2331` in both modes, with text `#e7e2d6` at least 4.5:1, in `src/routes/layout.css` and `src/routes/+layout.svelte`.
+
+**Checkpoint**: Light mode has a white page, dark mode keeps a dark page, and the top bar stays dark in both. The wiki name is still Squirrelbase.
+
+---
+
+## Phase 13: Polish & Cross-Cutting Concerns
 
 **Purpose**: Checks that cut across stories
 
@@ -233,7 +253,7 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 - **Setup (Phase 1)**: Start immediately
 - **Foundational (Phase 2)**: Depends on Setup. Blocks every user story
 - **User stories (Phase 3+)**: Depend on Foundational. Later stories can use routes from earlier ones and stay testable with seed data
-- **Polish (Phase 12)**: Depends on the stories you intend to ship
+- **Polish (Phase 13)**: Depends on the stories you intend to ship
 
 ### User Story Dependencies
 
@@ -245,7 +265,8 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 - **US4 (P2)**: After US3 account screens
 - **US5 (P2)**: After US2 saves
 - **US6 (P3)**: After US1 rendering and US7 access filtering
-- **US9 (P2)**: After the site shell in T019. No account is required, and the choice is not a field on `Account`
+- **US9 (P2)**: After the site shell in T019. No account is required, and the choice is not a field on `Account`. T070 follows T069
+- **US10 (P2)**: After US9. T072 follows T071. T071 follows T069 because both edit `package.json`. T075 follows T074 because both edit `src/routes/layout.css`
 
 ### Parallel Opportunities
 
@@ -260,6 +281,7 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 - T058 and T059 can run together
 - T062 and T063 can run together
 - T066 and T068 can run together after T019
+- T073 can run beside T072 after the font packages are installed
 
 ### Parallel Example: User Story 1
 
@@ -320,6 +342,15 @@ T068 Set page and editor contrast in the page view and PageEditor.svelte
 
 T067 follows T066 because both the switch and the shell colors live in `src/routes/+layout.svelte`.
 
+T070 follows T069. T069 and T071 both edit `package.json`, so they do not run together.
+
+### Parallel Example: User Story 10
+
+```text
+T074 Set the white light-mode page and the dark page in src/routes/layout.css
+T075 Keep the dark top bar in src/routes/layout.css and src/routes/+layout.svelte
+```
+
 ## Implementation Strategy
 
 ### MVP First (User Story 1 Only)
@@ -334,7 +365,7 @@ T067 follows T066 because both the switch and the shell colors live in `src/rout
 2. US1 reading
 3. US2 writing and images, then US3 password accounts
 4. US7 hidden spaces and hidden images, then US8 access screens
-5. US4 Discord, US5 history, US9 light and dark mode, US6 search and title links
+5. US4 Discord, US5 history, US9 light and dark mode, US10 SquirrelBot look, US6 search and title links
 6. Polish checks from `quickstart.md`
 
 ### Parallel Team Strategy

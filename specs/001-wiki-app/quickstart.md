@@ -123,6 +123,23 @@ Manual, with Discord credentials:
 8. Delete the only selected group. Former members lose access. The creator can select another group.
 9. Delete the space. Its pages are gone from lists, search, and direct open.
 
+### Light and dark mode
+
+1. With no saved choice, set the device to light and open the wiki. Expect light mode, a Lucide sun, no word on that switch, and the text name `Light mode`.
+2. Set the device to dark and open a browser with no saved choice. Expect dark mode, a Lucide moon, and the text name `Dark mode`.
+3. Switch once, leave, and return in the same browser. Expect the newer choice, including after the device setting changes.
+4. Open another browser with no saved choice. Expect that browser to follow its device.
+5. Sign out and sign in. Expect the same browser to keep its choice.
+
+### Page and top bar
+
+1. In light mode, expect a white main background, body text at 4.5:1 or higher against it, Figtree body text, and Familjen Grotesk headings. Expect the name Squirrelbase and this wiki's navigation.
+2. In dark mode, expect a dark page and body text at 4.5:1 or higher against it.
+3. In both modes, expect the same dark top bar and text on that bar at 4.5:1 or higher.
+4. Expect code to use IBM Plex Mono in both modes.
+5. Expect ordinary text at 4.5:1 or higher, and large text at 3:1 or higher, on navigation, forms, page text, and the editor.
+6. Expect no SquirrelBot logo and no SquirrelBot sign-in layout.
+
 ## Unit checks
 
 Vitest covers the access predicate, username rules, the 5-failure pause, Markdown sanitize output, image address allowlisting, and the version conflict. Those tests do not replace the browser scenarios above.

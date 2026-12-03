@@ -2,7 +2,7 @@
 
 ## Decision: One SvelteKit app
 
-**Decision**: Build Squirrelbase as one SvelteKit 2 application on Svelte 5. The UI and the server live in the same project. PostgreSQL is reached only from server modules. The project rules require SvelteKit 2 rather than a later major that `sv create` might offer.
+**Decision**: Build Squirrelbase as one SvelteKit 3 application on Svelte 5. The UI and the server live in the same project. PostgreSQL is reached only from server modules. `sv create` installed `@sveltejs/kit` ^3.2.0, and SquirrelBot uses SvelteKit 3 as well. This replaces the earlier plan to stay on SvelteKit 2.
 
 **Rationale**: The request asks for a full-stack SvelteKit application. SvelteKit already splits server code (`+page.server.ts`, `src/lib/server`, `hooks.server.ts`) from the browser. A second backend service would duplicate auth, sessions, and access checks.
 
@@ -110,9 +110,68 @@ Password failures for an existing account are counted on a `user_security` row: 
 
 **Decision**: Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. Styling uses Tailwind CSS 4, configured in CSS with `@import "tailwindcss"` and the Vite plugin `@tailwindcss/vite`. There is no `tailwind.config.js`. A control Flowbite Svelte does not provide is styled with Tailwind utilities.
 
-**Rationale**: Constitution 2.0.0 requires Flowbite Svelte and Tailwind for ordinary controls. The project rule requires Tailwind CSS 4, which is also what current `flowbite-svelte` declares as a peer.
+**Rationale**: Constitution 2.1.1 requires Flowbite Svelte and Tailwind for ordinary controls. Tailwind CSS 4 is what current `flowbite-svelte` declares as a peer.
 
-**Alternatives considered**: A second component library. Rejected by the constitution. The Flowbite text-editor plugin. Rejected in the editor decision above.
+**Alternatives considered**: A second component library for buttons and inputs. Rejected by the constitution. The Flowbite text-editor plugin. Rejected in the editor decision above. `@lucide/svelte` is allowed for icons by constitution 2.2.0 and is recorded below.
+
+## Decision: SquirrelBot colors, fonts, and surfaces
+
+**Decision**: `src/routes/layout.css` uses Figtree for body text, Familjen Grotesk for headings, and IBM Plex Mono for code. Light mode uses a white main background. Dark mode keeps a dark page. The top bar stays dark in both modes. Pages, navigation items, and the name Squirrelbase stay the wiki's. The wiki does not copy SquirrelBot's logo, sign-in layout, product name, `data-theme` attribute, or `squirrelbot-theme` storage key.
+
+The mode switch stays the wiki's existing rule. `src/lib/theme.ts` stores `squirrelbase-theme` as `light` or `dark` in this browser. With no saved value, the page follows the device. The `dark` class on the document element selects the dark palette. Light mode is the page without that class.
+
+Font files, same packages and weights SquirrelBot loads:
+
+- `@fontsource/figtree` at 400, 500, and 600
+- `@fontsource/familjen-grotesk` at 500 and 600
+- `@fontsource/ibm-plex-mono` at 400
+
+Light surfaces, used when `dark` is absent:
+
+| Token | Value | Role |
+| --- | --- | --- |
+| night | `#ffffff` | Page background |
+| canopy | `#ffffff` | Raised surface |
+| panel | `#ffffff` | Panel |
+| line | `#c9c0b0` | Border |
+| lichen | `#1c1915` | Body text |
+| mist | `#4a453c` | Muted text |
+| copper | `#8a4e12` | Accent |
+| nav | `#1a2331` | Top bar, same in both modes |
+| nav text | `#e7e2d6` | Text on the top bar |
+
+Dark surfaces, used under `.dark`:
+
+| Token | Value | Role |
+| --- | --- | --- |
+| night | `#141821` | Page background |
+| canopy | `#1b2130` | Raised surface |
+| panel | `#232a3c` | Panel |
+| line | `#343c52` | Border |
+| lichen | `#e7e2d6` | Body text |
+| mist | `#c5cbd8` | Muted text |
+| copper | `#d08a4a` | Accent |
+| nav | `#1a2331` | Navigation bar |
+
+Flowbite's primary scale uses SquirrelBot's copper ramp: `#fbf6f0`, `#f6eadc`, `#ecd3b6`, `#e0b488`, `#d08a4a`, `#b86f32`, `#96561f`, `#7a4518`, `#5e3414`, `#3f230e` from 50 through 900.
+
+Checked contrast: light body text `#1c1915` on white is 17.51:1. Dark body text `#e7e2d6` on `#141821` is 13.74:1. Top-bar text `#e7e2d6` on `#1a2331` is 12.23:1. Each pair clears 4.5:1. FR-044 still applies to navigation, forms, page text, and the editor.
+
+**Rationale**: Light mode keeps a white page so body text stays readable. Dark mode keeps its dark page. The top bar stays dark in both modes, with light text, so the bar does not flip with the page. Fonts stay the ones already chosen. Keeping `.dark` and `squirrelbase-theme` preserves the mode rules already specified.
+
+**Alternatives considered**: Keep SquirrelBot's cream page and light top bar. Rejected because light mode was hard to read and the top bar must stay dark. Make both modes white. Rejected because dark mode keeps a dark page. Import SquirrelBot's stylesheet. Rejected because that couples two apps and brings its logo and sign-in layout.
+
+## Decision: Lucide on the light and dark switch only
+
+**Decision**: The light and dark switch is a Flowbite button with no visible word label. In light mode it shows `Sun` from `@lucide/svelte/icons/sun` and its text name is `Light mode`. In dark mode it shows `Moon` from `@lucide/svelte/icons/moon` and its text name is `Dark mode`. The icon is decorative for assistive technology. Every other control keeps its word label. No other Lucide icon is added.
+
+Do not copy SquirrelBot's accessible name. That control says "Use Light Mode" or "Use Dark Mode", which names the action. This wiki's text name names the current mode.
+
+Constitution 2.2.0 allows `@lucide/svelte` for icons. Vite must not externalize that package during server rendering, because each icon file is a Svelte component. The setting lives in `vite.config.ts` as `ssr.noExternal`.
+
+**Rationale**: Clarification limited icons to this one control and chose the icon that shows the current mode. `@lucide/svelte` is the package SquirrelBot uses for these two icons.
+
+**Alternatives considered**: Icon on every symbol. Rejected. The switch only, with a moon in light mode meaning "switch to dark". Rejected. A custom SVG. Rejected because the spec names Lucide.
 
 ## Decision: Uploaded images in S3, pasted images in the browser
 

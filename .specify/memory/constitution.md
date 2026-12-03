@@ -1,3 +1,13 @@
+<!--
+Sync Impact Report
+- Version change: 2.1.1 → 2.2.0
+- Modified principles: III. Flowbite Svelte (unchanged title). Icons MUST come from `@lucide/svelte`. TipTap remains the page editor. Flowbite remains the source of ordinary controls.
+- Added sections: none
+- Removed sections: none
+- Follow-up TODOs: none
+This report is scratch for review. Remove it before committing this file.
+-->
+
 # Squirrelbase Constitution
 
 ## Core Principles
@@ -28,11 +38,13 @@ The interface MUST use Flowbite Svelte (`flowbite-svelte`) and Tailwind CSS.
 
 A control that Flowbite Svelte already provides MUST come from that package. A custom control is allowed only when Flowbite Svelte has no component for that job, and that control MUST be styled with Tailwind utilities.
 
-The page editor is the exception. It MUST use TipTap, including TipTap's markdown support, because Flowbite's editor cannot edit markdown. TipTap is the only added component library this principle allows. The editor MUST keep one draft across markdown and rich text.
+The page editor MUST use TipTap, including TipTap's markdown support, because Flowbite's editor cannot edit markdown. The editor MUST keep one draft across markdown and rich text.
+
+Icons MUST come from `@lucide/svelte`. That package is allowed only for icons. It MUST NOT supply buttons, inputs, navigation, dialogs, or the page editor.
 
 Authors MUST be able to upload images and embed those images in a page.
 
-Rationale: Flowbite Svelte keeps ordinary controls consistent. Its editor stores HTML and does not provide a markdown mode, so the page editor cannot come from that plugin.
+Rationale: Flowbite Svelte keeps ordinary controls consistent. Its editor stores HTML and does not provide a markdown mode, so the page editor cannot come from that plugin. It also does not provide the product's icons, so those icons come from Lucide and from nowhere else.
 
 ### IV. Local development records
 
@@ -66,7 +78,7 @@ Examples that fail: `001-wiki-app`, `fix-login`, `feature/wip`, `Feature/Add_Gro
 
 ## Interface
 
-Visible controls, including buttons, inputs, navigation, and dialogs, come from `flowbite-svelte` when that package has the control. Layout and color use Tailwind utilities. The page editor comes from TipTap. A pull request that adds another UI component package fails this principle.
+Visible controls, including buttons, inputs, navigation, and dialogs, come from `flowbite-svelte` when that package has the control. Layout and color use Tailwind utilities. The page editor comes from TipTap. Icons come from `@lucide/svelte`. A pull request that adds another UI component package fails this principle.
 
 ## Uploads
 
@@ -88,4 +100,4 @@ An amendment edits this file and bumps the version:
 
 Reviewers reject a commit, branch, or pull request that breaks these principles. The pull request that amends this file MUST state the version bump in its description.
 
-**Version**: 2.1.1 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 2.2.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-03
