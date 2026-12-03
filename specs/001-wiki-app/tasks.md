@@ -11,7 +11,7 @@
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependency on an unfinished task)
-- **[Story]**: User story label (`US1` through `US8`)
+- **[Story]**: User story label (`US1` through `US9`)
 - Setup, foundational, and polish tasks have no story label
 
 ## Path Conventions
@@ -24,14 +24,14 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 **Purpose**: Create the SvelteKit app and add the libraries named in plan.md
 
-- [ ] T001 Scaffold a TypeScript SvelteKit 2 app with the Node adapter in `package.json` and `svelte.config.js`, and add a root `.gitignore` covering `node_modules/`, `dist/`, `build/`, `*.log`, and `.env*`
-- [ ] T002 Add Drizzle with the PostgreSQL `postgres.js` driver in `package.json`, `drizzle.config.ts`, and `src/lib/server/db/`
-- [ ] T003 Add Better Auth for SvelteKit in `package.json` and `src/lib/server/auth/`
-- [ ] T004 Add Vitest and Playwright in `package.json` and `vite.config.ts`
-- [ ] T005 Add TipTap with `@tiptap/markdown`, a Markdown renderer that ignores raw HTML, and an HTML allowlist sanitizer in `package.json`
-- [ ] T006 Add `flowbite-svelte` and Tailwind CSS 4 through `@tailwindcss/vite` in `package.json`, `vite.config.ts`, and `src/app.css`
-- [ ] T007 Add `@aws-sdk/client-s3` in `package.json`
-- [ ] T008 [P] Document private env vars `DATABASE_URL`, `BETTER_AUTH_SECRET`, `ORIGIN`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, SMTP settings, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and `S3_ENDPOINT` in `.env.example`
+- [X] T001 Scaffold a TypeScript SvelteKit 2 app with the Node adapter in `package.json` and `svelte.config.js`, and add a root `.gitignore` covering `node_modules/`, `dist/`, `build/`, `*.log`, and `.env*`
+- [X] T002 Add Drizzle with the PostgreSQL `postgres.js` driver in `package.json`, `drizzle.config.ts`, and `src/lib/server/db/`
+- [X] T003 Add Better Auth for SvelteKit in `package.json` and `src/lib/server/auth/`
+- [X] T004 Add Vitest and Playwright in `package.json` and `vite.config.ts`
+- [X] T005 Add TipTap with `@tiptap/markdown`, a Markdown renderer that ignores raw HTML, and an HTML allowlist sanitizer in `package.json`
+- [X] T006 Add `flowbite-svelte` and Tailwind CSS 4 through `@tailwindcss/vite` in `package.json`, `vite.config.ts`, and `src/app.css`
+- [X] T007 Add `@aws-sdk/client-s3` in `package.json`
+- [X] T008 [P] Document private env vars `DATABASE_URL`, `BETTER_AUTH_SECRET`, `ORIGIN`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, SMTP settings, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and `S3_ENDPOINT` in `.env.example`
 
 ---
 
@@ -39,17 +39,17 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 **Purpose**: Database, sign-in library, object storage, and the shared access check. No user story starts until this phase is complete.
 
-- [ ] T009 Create the Drizzle schema in `src/lib/server/db/schema.ts` for Better Auth `user`, `session`, `account`, and `verification`, plus wiki tables. Apply the constrained fields from data-model.md: `User.email`, `User.email_verified`, `User.username`, `User.username_display`, `User security.password_failed_count`, `User security.password_locked_until`, `Session.expires_at`, `Session.token`, `OAuth account.provider_id`, `OAuth account.account_id`, `Group.name`, `Group.creator_id`, `Group member.group_id`, `Group member.user_id`, `Space.name`, `Space.slug`, `Space.visibility`, `Space.creator_id`, `Space invite.space_id`, `Space invite.user_id`, `Space group.space_id`, `Space group.group_id`, `Page.title`, `Page.slug`, `Page.body`, `Page.version`, `Page.updated_at`, `Page.search_vector`, `Revision.body`, `Revision.author_username`, `Revision.version`, `Page image.id`, `Page image.page_id`, `Page image.object_key`, `Page image.content_type`, `Page image.byte_size`
-- [ ] T010 Generate the SQL migration from `src/lib/server/db/schema.ts` into `drizzle/`
-- [ ] T011 Open the PostgreSQL client in `src/lib/server/db/index.ts`
-- [ ] T012 [P] Configure Better Auth in `src/lib/server/auth/auth.ts` with email and password, the username plugin, a 30-day `Session.expires_at` from data-model.md, minimum password length 12, and `disableImplicitLinking`
-- [ ] T013 [P] Add the read predicate from `contracts/access.md` in `src/lib/server/access/can-read.ts` using `Space.visibility`, `Space invite`, and `Space group` from data-model.md
-- [ ] T014 [P] Return one not-found error for a hidden space and a missing space from `src/lib/server/access/not-found.ts`
-- [ ] T015 [P] Send reset mail, or log the link when SMTP is unset, from `src/lib/server/mail/send.ts`
-- [ ] T016 [P] Open the S3 client in `src/lib/server/storage/s3.ts`, reading `S3_SECRET_ACCESS_KEY` from `$app/env/private` and never logging it
+- [X] T009 Create the Drizzle schema in `src/lib/server/db/schema.ts` for Better Auth `user`, `session`, `account`, and `verification`, plus wiki tables. Apply the constrained fields from data-model.md: `User.email`, `User.email_verified`, `User.username`, `User.username_display`, `User security.password_failed_count`, `User security.password_locked_until`, `Session.expires_at`, `Session.token`, `OAuth account.provider_id`, `OAuth account.account_id`, `Group.name`, `Group.creator_id`, `Group member.group_id`, `Group member.user_id`, `Space.name`, `Space.slug`, `Space.visibility`, `Space.creator_id`, `Space invite.space_id`, `Space invite.user_id`, `Space group.space_id`, `Space group.group_id`, `Page.title`, `Page.slug`, `Page.body`, `Page.version`, `Page.updated_at`, `Page.search_vector`, `Revision.body`, `Revision.author_username`, `Revision.version`, `Page image.id`, `Page image.page_id`, `Page image.object_key`, `Page image.content_type`, `Page image.byte_size`
+- [X] T010 Generate the SQL migration from `src/lib/server/db/schema.ts` into `drizzle/`
+- [X] T011 Open the PostgreSQL client in `src/lib/server/db/index.ts`
+- [X] T012 [P] Configure Better Auth in `src/lib/server/auth/auth.ts` with email and password, the username plugin, a 30-day `Session.expires_at` from data-model.md, minimum password length 12, and `disableImplicitLinking`
+- [X] T013 [P] Add the read predicate from `contracts/access.md` in `src/lib/server/access/can-read.ts` using `Space.visibility`, `Space invite`, and `Space group` from data-model.md
+- [X] T014 [P] Return one not-found error for a hidden space and a missing space from `src/lib/server/access/not-found.ts`
+- [X] T015 [P] Send reset mail, or log the link when SMTP is unset, from `src/lib/server/mail/send.ts`
+- [X] T016 [P] Open the S3 client in `src/lib/server/storage/s3.ts`, reading `S3_SECRET_ACCESS_KEY` from `$app/env/private` and never logging it
 - [ ] T017 Load the session into `event.locals` in `src/hooks.server.ts` and mount the Better Auth handler in `src/routes/api/auth/[...all]/+server.ts`
-- [ ] T018 [P] Expose the signed-in user to pages from `src/routes/+layout.server.ts`
-- [ ] T019 [P] Build the site shell with `flowbite-svelte` navigation in `src/routes/+layout.svelte`
+- [X] T018 [P] Expose the signed-in user to pages from `src/routes/+layout.server.ts`
+- [X] T019 [P] Build the site shell with `flowbite-svelte` navigation in `src/routes/+layout.svelte`
 
 **Checkpoint**: Schema, session, storage client, and the access predicate exist. Story work can start.
 
@@ -63,12 +63,12 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ### Implementation for User Story 1
 
-- [ ] T020 [P] [US1] Seed one public space and one page in `src/lib/server/db/seed.ts` using `Space.visibility` and `Page.body` from data-model.md
-- [ ] T021 [P] [US1] Render Markdown to an allowlisted HTML string in `src/lib/server/render/markdown.ts` for `Page.body` from data-model.md, ignoring raw HTML, allowing an image address only when it is this app's image route or `http`/`https`, and showing every other image address as text
-- [ ] T022 [US1] List readable spaces with `flowbite-svelte` controls on `src/routes/+page.server.ts` and `src/routes/+page.svelte`
-- [ ] T023 [US1] List pages by latest update, and show the empty state, in `src/routes/s/[spaceSlug]/+page.server.ts` and `src/routes/s/[spaceSlug]/+page.svelte`
-- [ ] T024 [US1] Read one public page with `{@html}` only for the sanitized string in `src/routes/s/[spaceSlug]/[pageSlug]/+page.server.ts` and `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte`
-- [ ] T025 [US1] Stream uploaded image bytes for a reader of the owning page from `src/routes/s/[spaceSlug]/images/[imageId]/+server.ts`, using `Page image.id` from data-model.md, and return the not-found result with no bytes otherwise
+- [X] T020 [P] [US1] Seed one public space and one page in `src/lib/server/db/seed.ts` using `Space.visibility` and `Page.body` from data-model.md
+- [X] T021 [P] [US1] Render Markdown to an allowlisted HTML string in `src/lib/server/render/markdown.ts` for `Page.body` from data-model.md, ignoring raw HTML, allowing an image address only when it is this app's image route or `http`/`https`, and showing every other image address as text
+- [X] T022 [US1] List readable spaces with `flowbite-svelte` controls on `src/routes/+page.server.ts` and `src/routes/+page.svelte`
+- [X] T023 [US1] List pages by latest update, and show the empty state, in `src/routes/s/[spaceSlug]/+page.server.ts` and `src/routes/s/[spaceSlug]/+page.svelte`
+- [X] T024 [US1] Read one public page with `{@html}` only for the sanitized string in `src/routes/s/[spaceSlug]/[pageSlug]/+page.server.ts` and `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte`
+- [X] T025 [US1] Stream uploaded image bytes for a reader of the owning page from `src/routes/s/[spaceSlug]/images/[imageId]/+server.ts`, using `Page image.id` from data-model.md, and return the not-found result with no bytes otherwise
 
 **Checkpoint**: User Story 1 works from the seed data with no account.
 
@@ -82,13 +82,13 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ### Implementation for User Story 2
 
-- [ ] T026 [P] [US2] Save a page in one transaction in `src/lib/server/pages/save.ts`, enforcing `Page.title`, `Page.slug`, `Page.body`, and `Page.version` from data-model.md
-- [ ] T027 [P] [US2] Build the Markdown and TipTap editor in `src/lib/editor/PageEditor.svelte` so one unsaved draft, including an uploaded or pasted image, survives a mode switch
-- [ ] T028 [US2] Create a page from `src/routes/s/[spaceSlug]/new/+page.server.ts` and `src/routes/s/[spaceSlug]/new/+page.svelte`, and save that page before the screen offers an upload
-- [ ] T029 [US2] Edit a page and return the newer body when `Page.version` does not match in `src/routes/s/[spaceSlug]/[pageSlug]/edit/+page.server.ts` and `src/routes/s/[spaceSlug]/[pageSlug]/edit/+page.svelte`
-- [ ] T030 [US2] Accept one uploaded image on an existing page from `src/routes/s/[spaceSlug]/[pageSlug]/edit/+page.server.ts`, storing `Page image.page_id`, `Page image.object_key`, `Page image.content_type`, and `Page image.byte_size` from data-model.md, refusing any other file without changing the page, and returning a Markdown image for `/s/[spaceSlug]/images/[imageId]`
-- [ ] T031 [US2] Delete a page, its revisions, its `page_image` rows, and the matching S3 objects from `src/routes/s/[spaceSlug]/[pageSlug]/+page.server.ts`
-- [ ] T032 [US2] Send a signed-out create, edit, delete, or upload post to sign-in and leave the stored page unchanged in `src/routes/s/[spaceSlug]/new/+page.server.ts` and `src/routes/s/[spaceSlug]/[pageSlug]/edit/+page.server.ts`
+- [X] T026 [P] [US2] Save a page in one transaction in `src/lib/server/pages/save.ts`, enforcing `Page.title`, `Page.slug`, `Page.body`, and `Page.version` from data-model.md
+- [X] T027 [P] [US2] Build the Markdown and TipTap editor in `src/lib/editor/PageEditor.svelte` so one unsaved draft, including an uploaded or pasted image, survives a mode switch
+- [X] T028 [US2] Create a page from `src/routes/s/[spaceSlug]/new/+page.server.ts` and `src/routes/s/[spaceSlug]/new/+page.svelte`, and save that page before the screen offers an upload
+- [X] T029 [US2] Edit a page and return the newer body when `Page.version` does not match in `src/routes/s/[spaceSlug]/[pageSlug]/edit/+page.server.ts` and `src/routes/s/[spaceSlug]/[pageSlug]/edit/+page.svelte`
+- [X] T030 [US2] Accept one uploaded image on an existing page from `src/routes/s/[spaceSlug]/[pageSlug]/edit/+page.server.ts`, storing `Page image.page_id`, `Page image.object_key`, `Page image.content_type`, and `Page image.byte_size` from data-model.md, refusing any other file without changing the page, and returning a Markdown image for `/s/[spaceSlug]/images/[imageId]`
+- [X] T031 [US2] Delete a page, its revisions, its `page_image` rows, and the matching S3 objects from `src/routes/s/[spaceSlug]/[pageSlug]/+page.server.ts`
+- [X] T032 [US2] Send a signed-out create, edit, delete, or upload post to sign-in and leave the stored page unchanged in `src/routes/s/[spaceSlug]/new/+page.server.ts` and `src/routes/s/[spaceSlug]/[pageSlug]/edit/+page.server.ts`
 
 **Checkpoint**: Public pages can be written, illustrated, and read. Password screens are not required if the test session is prepared.
 
@@ -102,13 +102,13 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ### Implementation for User Story 3
 
-- [ ] T033 [P] [US3] Validate and look up `User.username`, `User.username_display`, and `User.email` from data-model.md in `src/lib/server/auth/identity.ts`
-- [ ] T034 [P] [US3] Pause password sign-in from `User security.password_failed_count` and `User security.password_locked_until` in data-model.md in `src/lib/server/auth/lockout.ts`
-- [ ] T035 [US3] Register and sign in with `flowbite-svelte` controls from `src/routes/sign-up/+page.server.ts` and `src/routes/sign-up/+page.svelte`
-- [ ] T036 [US3] Sign in with email or username from `src/routes/sign-in/+page.server.ts` and `src/routes/sign-in/+page.svelte`, using one failure message
-- [ ] T037 [US3] Sign out from `src/routes/account/+page.server.ts`
+- [X] T033 [P] [US3] Validate and look up `User.username`, `User.username_display`, and `User.email` from data-model.md in `src/lib/server/auth/identity.ts`
+- [X] T034 [P] [US3] Pause password sign-in from `User security.password_failed_count` and `User security.password_locked_until` in data-model.md in `src/lib/server/auth/lockout.ts`
+- [X] T035 [US3] Register and sign in with `flowbite-svelte` controls from `src/routes/sign-up/+page.server.ts` and `src/routes/sign-up/+page.svelte`
+- [X] T036 [US3] Sign in with email or username from `src/routes/sign-in/+page.server.ts` and `src/routes/sign-in/+page.svelte`, using one failure message
+- [X] T037 [US3] Sign out from `src/routes/account/+page.server.ts`
 - [ ] T038 [US3] Request and consume a one-hour reset link from `src/routes/reset-password/+page.server.ts`, `src/routes/reset-password/+page.svelte`, and `src/routes/reset-password/[token]/+page.server.ts`
-- [ ] T039 [US3] Change `User.username_display` from data-model.md in `src/routes/account/+page.server.ts` and `src/routes/account/+page.svelte` without rewriting older rows
+- [X] T039 [US3] Change `User.username_display` from data-model.md in `src/routes/account/+page.server.ts` and `src/routes/account/+page.svelte` without rewriting older rows
 
 **Checkpoint**: Password accounts work without Discord and without wiki edits.
 
@@ -122,9 +122,9 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ### Implementation for User Story 7
 
-- [ ] T040 [US7] Filter space lists, page lists, page reads, and `src/routes/s/[spaceSlug]/images/[imageId]/+server.ts` through `src/lib/server/access/can-read.ts`, and answer with `src/lib/server/access/not-found.ts` when `Space.visibility` from data-model.md excludes the viewer
+- [X] T040 [US7] Filter space lists, page lists, page reads, and `src/routes/s/[spaceSlug]/images/[imageId]/+server.ts` through `src/lib/server/access/can-read.ts`, and answer with `src/lib/server/access/not-found.ts` when `Space.visibility` from data-model.md excludes the viewer
 - [ ] T041 [US7] Extend `src/lib/server/db/seed.ts` with a private space, an invite, a group, a membership, a group space, and one uploaded image on the private page
-- [ ] T042 [US7] Drop access, including image bytes, on the next request after an invite or membership is removed in `src/lib/server/access/can-read.ts`
+- [X] T042 [US7] Drop access, including image bytes, on the next request after an invite or membership is removed in `src/lib/server/access/can-read.ts`
 
 **Checkpoint**: Hidden titles and hidden images do not appear for a person who cannot read them. Creating those spaces in the UI is User Story 8.
 
@@ -138,12 +138,12 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ### Implementation for User Story 8
 
-- [ ] T043 [US8] Create and delete spaces and groups in `src/lib/server/spaces/manage.ts`, enforcing `Group.name`, `Group.creator_id`, `Space.name`, `Space.slug`, `Space.visibility`, and `Space.creator_id` from data-model.md, and deleting a space's pages, revisions, `page_image` rows, and S3 objects with it
-- [ ] T044 [P] [US8] Create a public, private, or group space from `src/routes/spaces/new/+page.server.ts` and `src/routes/spaces/new/+page.svelte`, inviting the creator when `Space.visibility` is `private`
-- [ ] T045 [P] [US8] Create a group and add the creator as `Group member` from `src/routes/groups/new/+page.server.ts` and `src/routes/groups/new/+page.svelte`
-- [ ] T046 [US8] Invite, select groups, change visibility, and delete a space from `src/routes/s/[spaceSlug]/access/+page.server.ts` and `src/routes/s/[spaceSlug]/access/+page.svelte` using `Space invite.space_id`, `Space invite.user_id`, `Space group.space_id`, and `Space group.group_id` from data-model.md
-- [ ] T047 [US8] Add members, remove members, and delete a group from `src/routes/groups/[groupId]/+page.server.ts` and `src/routes/groups/[groupId]/+page.svelte` using `Group member.group_id` and `Group member.user_id` from data-model.md
-- [ ] T048 [US8] Refuse access changes from anyone except the creator, and refuse space or group creation while signed out, in `src/lib/server/spaces/manage.ts`
+- [X] T043 [US8] Create and delete spaces and groups in `src/lib/server/spaces/manage.ts`, enforcing `Group.name`, `Group.creator_id`, `Space.name`, `Space.slug`, `Space.visibility`, and `Space.creator_id` from data-model.md, and deleting a space's pages, revisions, `page_image` rows, and S3 objects with it
+- [X] T044 [P] [US8] Create a public, private, or group space from `src/routes/spaces/new/+page.server.ts` and `src/routes/spaces/new/+page.svelte`, inviting the creator when `Space.visibility` is `private`
+- [X] T045 [P] [US8] Create a group and add the creator as `Group member` from `src/routes/groups/new/+page.server.ts` and `src/routes/groups/new/+page.svelte`
+- [X] T046 [US8] Invite, select groups, change visibility, and delete a space from `src/routes/s/[spaceSlug]/access/+page.server.ts` and `src/routes/s/[spaceSlug]/access/+page.svelte` using `Space invite.space_id`, `Space invite.user_id`, `Space group.space_id`, and `Space group.group_id` from data-model.md
+- [X] T047 [US8] Add members, remove members, and delete a group from `src/routes/groups/[groupId]/+page.server.ts` and `src/routes/groups/[groupId]/+page.svelte` using `Group member.group_id` and `Group member.user_id` from data-model.md
+- [X] T048 [US8] Refuse access changes from anyone except the creator, and refuse space or group creation while signed out, in `src/lib/server/spaces/manage.ts`
 
 **Checkpoint**: Private and group spaces can be created and staffed without a site administrator.
 
@@ -157,9 +157,9 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ### Implementation for User Story 4
 
-- [ ] T049 [US4] Enable the Discord provider and explicit linking in `src/lib/server/auth/auth.ts` using `OAuth account.provider_id` and `OAuth account.account_id` from data-model.md
+- [X] T049 [US4] Enable the Discord provider and explicit linking in `src/lib/server/auth/auth.ts` using `OAuth account.provider_id` and `OAuth account.account_id` from data-model.md
 - [ ] T050 [P] [US4] Assign `User.username` and `User.username_display` from the Discord display name, or a unique valid username, in `src/lib/server/auth/discord-username.ts`
-- [ ] T051 [US4] Start Discord sign-in and show the cancelled message from `src/routes/sign-in/+page.svelte` and `src/routes/sign-in/+page.server.ts`
+- [X] T051 [US4] Start Discord sign-in and show the cancelled message from `src/routes/sign-in/+page.svelte` and `src/routes/sign-in/+page.server.ts`
 - [ ] T052 [US4] Connect and disconnect Discord from `src/routes/account/+page.server.ts`, refusing disconnect when the user has no password
 - [ ] T053 [US4] Add `User.email` and a password to a Discord-only account from `src/routes/account/+page.server.ts` and `src/routes/account/+page.svelte`
 
@@ -175,10 +175,10 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ### Implementation for User Story 5
 
-- [ ] T054 [US5] Insert a `Revision` on each successful save in `src/lib/server/pages/save.ts`, copying `Revision.body`, `Revision.author_username`, and `Revision.version` from data-model.md
-- [ ] T055 [US5] List revisions newest first from `src/routes/s/[spaceSlug]/[pageSlug]/history/+page.server.ts` and `src/routes/s/[spaceSlug]/[pageSlug]/history/+page.svelte`
-- [ ] T056 [US5] Restore an older body as a new revision from `src/routes/s/[spaceSlug]/[pageSlug]/history/+page.server.ts`
-- [ ] T057 [US5] Allow a signed-out visitor to read public history and refuse restore in `src/routes/s/[spaceSlug]/[pageSlug]/history/+page.server.ts`
+- [X] T054 [US5] Insert a `Revision` on each successful save in `src/lib/server/pages/save.ts`, copying `Revision.body`, `Revision.author_username`, and `Revision.version` from data-model.md
+- [X] T055 [US5] List revisions newest first from `src/routes/s/[spaceSlug]/[pageSlug]/history/+page.server.ts` and `src/routes/s/[spaceSlug]/[pageSlug]/history/+page.svelte`
+- [X] T056 [US5] Restore an older body as a new revision from `src/routes/s/[spaceSlug]/[pageSlug]/history/+page.server.ts`
+- [X] T057 [US5] Allow a signed-out visitor to read public history and refuse restore in `src/routes/s/[spaceSlug]/[pageSlug]/history/+page.server.ts`
 
 **Checkpoint**: History is visible to readers and restore does not erase older rows.
 
@@ -192,22 +192,36 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 
 ### Implementation for User Story 6
 
-- [ ] T058 [P] [US6] Query `Page.search_vector` from data-model.md inside the read predicate in `src/lib/server/pages/search.ts`
-- [ ] T059 [P] [US6] Turn `[[Page title]]` into a same-space link, and allow only `http` and `https` external links, in `src/lib/server/render/markdown.ts`
-- [ ] T060 [US6] Show title and snippet results, or an empty result, from `src/routes/search/+page.server.ts` and `src/routes/search/+page.svelte`
-- [ ] T061 [US6] Open the create form for a missing title in a readable space from `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte` and `src/routes/s/[spaceSlug]/new/+page.server.ts`
+- [X] T058 [P] [US6] Query `Page.search_vector` from data-model.md inside the read predicate in `src/lib/server/pages/search.ts`
+- [X] T059 [P] [US6] Turn `[[Page title]]` into a same-space link, and allow only `http` and `https` external links, in `src/lib/server/render/markdown.ts`
+- [X] T060 [US6] Show title and snippet results, or an empty result, from `src/routes/search/+page.server.ts` and `src/routes/search/+page.svelte`
+- [X] T061 [US6] Open the create form for a missing title in a readable space from `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte` and `src/routes/s/[spaceSlug]/new/+page.server.ts`
 
 **Checkpoint**: Search and title links cannot reveal a space the viewer cannot read.
 
 ---
 
-## Phase 11: Polish & Cross-Cutting Concerns
+## Phase 11: User Story 9 - Read in light or dark mode (Priority: P2)
+
+**Goal**: The wiki follows the device until the reader chooses a mode. That choice stays in this browser. Ordinary text is at least 4.5:1 against its background, and large text is at least 3:1, in both modes.
+
+**Independent Test**: Open the wiki with no saved choice in light, then in dark. Switch, leave, and return in the same browser. Open a second browser with no saved choice and confirm it still follows its device. Check navigation, forms, page text, and the editor in both modes.
+
+- [ ] T066 [P] [US9] Remember a light or dark choice for this browser only in `src/lib/theme.ts`. With no saved choice, follow the device. Do not store the choice on `Account` from data-model.md.
+- [ ] T067 [US9] Add a `flowbite-svelte` switch in `src/routes/+layout.svelte` and apply the saved or device mode from `src/routes/layout.css`, so navigation and form text meet 4.5:1 for ordinary text and 3:1 for large text in both modes.
+- [ ] T068 [P] [US9] Meet the same contrast in both modes for page text and the editor in `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte` and `src/lib/editor/PageEditor.svelte`.
+
+**Checkpoint**: A choice in one browser does not change another browser, and light-mode text is readable at the ratios above.
+
+---
+
+## Phase 12: Polish & Cross-Cutting Concerns
 
 **Purpose**: Checks that cut across stories
 
 - [ ] T062 [P] Add the Vitest checks from `quickstart.md` for access, username rules, the password pause, sanitized Markdown, image address allowlisting, and version conflict under `src/lib/server/`
 - [ ] T063 [P] Add the Playwright scenarios from `quickstart.md` in `e2e/wiki.spec.ts`, with Discord mocked
-- [ ] T064 Confirm `{@html}` in `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte` receives only the sanitized string from `src/lib/server/render/markdown.ts`
+- [X] T064 Confirm `{@html}` in `src/routes/s/[spaceSlug]/[pageSlug]/+page.svelte` receives only the sanitized string from `src/lib/server/render/markdown.ts`
 - [ ] T065 Run the manual Discord and reset-mail steps in `quickstart.md` and record the result in `specs/001-wiki-app/quickstart.md`
 
 ---
@@ -219,7 +233,7 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 - **Setup (Phase 1)**: Start immediately
 - **Foundational (Phase 2)**: Depends on Setup. Blocks every user story
 - **User stories (Phase 3+)**: Depend on Foundational. Later stories can use routes from earlier ones and stay testable with seed data
-- **Polish (Phase 11)**: Depends on the stories you intend to ship
+- **Polish (Phase 12)**: Depends on the stories you intend to ship
 
 ### User Story Dependencies
 
@@ -231,6 +245,7 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 - **US4 (P2)**: After US3 account screens
 - **US5 (P2)**: After US2 saves
 - **US6 (P3)**: After US1 rendering and US7 access filtering
+- **US9 (P2)**: After the site shell in T019. No account is required, and the choice is not a field on `Account`
 
 ### Parallel Opportunities
 
@@ -244,6 +259,7 @@ Buttons, inputs, navigation, and dialogs come from `flowbite-svelte`. The page e
 - T050 can run beside the Discord provider task
 - T058 and T059 can run together
 - T062 and T063 can run together
+- T066 and T068 can run together after T019
 
 ### Parallel Example: User Story 1
 
@@ -295,6 +311,15 @@ T058 Query search in src/lib/server/pages/search.ts
 T059 Resolve title links in src/lib/server/render/markdown.ts
 ```
 
+### Parallel Example: User Story 9
+
+```text
+T066 Remember the mode for this browser in src/lib/theme.ts
+T068 Set page and editor contrast in the page view and PageEditor.svelte
+```
+
+T067 follows T066 because both the switch and the shell colors live in `src/routes/+layout.svelte`.
+
 ## Implementation Strategy
 
 ### MVP First (User Story 1 Only)
@@ -309,7 +334,7 @@ T059 Resolve title links in src/lib/server/render/markdown.ts
 2. US1 reading
 3. US2 writing and images, then US3 password accounts
 4. US7 hidden spaces and hidden images, then US8 access screens
-5. US4 Discord, US5 history, US6 search and title links
+5. US4 Discord, US5 history, US9 light and dark mode, US6 search and title links
 6. Polish checks from `quickstart.md`
 
 ### Parallel Team Strategy
